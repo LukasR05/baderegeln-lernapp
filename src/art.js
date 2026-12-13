@@ -2,6 +2,7 @@
 // Alle Figuren sind eigene Comic-Zeichnungen (keine Fotos).
 import characters from './content/characters.json';
 import { sportTrainer, sportPortrait, isSportTrainer, SPORT_SCALE } from './art-trainer.js';
+import { quappiInner } from './art-quappi.js';
 
 const NAVY = '#1f3a68';
 
@@ -10,95 +11,24 @@ export function trainerById(id) {
 }
 
 // ---------- Quappi (Kaulquappe) ----------
-// Ursprung: Mitte des Körpers. Größe ca. 90 x 70.
-export function quappi({ mood = 'happy', ring = false, vest = false, color } = {}) {
-  const base = color || characters.quappi.farbe;
-  const body = mood === 'sick' ? '#7d9a4a' : mood === 'cold' ? '#6f7f9c' : base;
-  const dark = shade(body, -30);
-  const light = shade(body, 55);
-  let eyes, mouth, extra = '';
-  const eyeWhite = `<circle cx="-4" cy="-24" r="8" fill="#fff" stroke="${dark}" stroke-width="1.5"/><circle cx="14" cy="-24" r="8" fill="#fff" stroke="${dark}" stroke-width="1.5"/>`;
-  switch (mood) {
-    case 'scared':
-      eyes = eyeWhite + `<circle cx="-4" cy="-24" r="2.4" fill="#222"/><circle cx="14" cy="-24" r="2.4" fill="#222"/>`;
-      mouth = `<ellipse cx="6" cy="-8" rx="4.5" ry="6" fill="#5b1d1d"/>`;
-      extra = `<path d="M-14 -40 l-6 -6 M30 -38 l6 -6 M8 -46 v-8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
-      break;
-    case 'hurt':
-      eyes = `<path d="M-10 -28 l6 4 l-6 4 M20 -28 l-6 4 l6 4" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-      mouth = `<path d="M0 -8 q6 -5 12 0" stroke="#5b1d1d" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-      break;
-    case 'sick':
-      eyes = eyeWhite + `<path d="M-10 -24 h12 M8 -24 h12" stroke="#222" stroke-width="3" stroke-linecap="round"/>`;
-      mouth = `<path d="M-2 -8 q3 -3 6 0 q3 3 6 0 q3 -3 6 0" stroke="#3b4d1f" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-      break;
-    case 'tired':
-      eyes = eyeWhite + `<path d="M-12 -25 h16 M6 -25 h16" stroke="${dark}" stroke-width="4"/><circle cx="-4" cy="-21" r="2.5" fill="#222"/><circle cx="14" cy="-21" r="2.5" fill="#222"/>`;
-      mouth = `<ellipse cx="6" cy="-8" rx="4" ry="2.5" fill="#5b1d1d"/>`;
-      extra = `<path d="M30 -36 q4 7 0 10 q-4 -3 0 -10z" fill="#7fd3ff"/>`;
-      break;
-    case 'cold':
-      eyes = eyeWhite + `<circle cx="-4" cy="-23" r="3" fill="#222"/><circle cx="14" cy="-23" r="3" fill="#222"/>`;
-      mouth = `<path d="M-2 -8 l3 -3 l3 3 l3 -3 l3 3 l3 -3" stroke="#fff" stroke-width="2" fill="none"/>`;
-      break;
-    case 'calm':
-      eyes = `<path d="M-10 -24 q6 5 12 0 M8 -24 q6 5 12 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-      mouth = `<path d="M0 -10 q6 6 12 0" stroke="#5b1d1d" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-      break;
-    default: // happy
-      eyes = eyeWhite + `<circle cx="-2" cy="-23" r="3.4" fill="#222"/><circle cx="16" cy="-23" r="3.4" fill="#222"/><circle cx="-1" cy="-24.5" r="1.1" fill="#fff"/><circle cx="17" cy="-24.5" r="1.1" fill="#fff"/>`;
-      mouth = `<path d="M-1 -11 q7 9 14 0 z" fill="#5b1d1d"/><path d="M2 -8 q4 3 8 0" fill="#ff7b8a"/>`;
-  }
+// Ursprung: Mitte des Körpers, Kopf rechts. Größe ca. 105 x 50.
+const QS = 0.85;
+export function quappi({ mood = 'happy', ring = false, vest = false } = {}) {
+  let extra = '';
+  if (mood === 'scared') extra = `<path d="M-12 -40 l-5 -5 M26 -40 l5 -5 M8 -44 v-7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  if (mood === 'tired') extra = `<path d="M30 -36 q4 7 0 10 q-4 -3 0 -10z" fill="#7fd3ff"/>`;
   const ringSvg = ring
-    ? `<g><ellipse cx="2" cy="10" rx="30" ry="10" fill="none" stroke="#ff5a5f" stroke-width="9"/><path d="M-22 4 a30 10 0 0 0 8 13" stroke="#fff" stroke-width="9" fill="none"/><path d="M24 4 a30 10 0 0 1 -8 13" stroke="#fff" stroke-width="9" fill="none"/></g>`
+    ? `<g><ellipse cx="2" cy="4" rx="28" ry="9" fill="none" stroke="#ff5a5f" stroke-width="8"/><path d="M-21 -1 a28 9 0 0 0 7 12" stroke="#fff" stroke-width="8" fill="none"/><path d="M24 -1 a28 9 0 0 1 -7 12" stroke="#fff" stroke-width="8" fill="none"/></g>`
     : '';
-  const vestSvg = vest
-    ? `<path d="M-14 -4 q16 -10 32 0 l-2 24 q-14 6 -28 0z" fill="#ff8c1a" stroke="#c45f00" stroke-width="2"/><path d="M-2 -6 v26 M8 -6 v26" stroke="#ffd34d" stroke-width="2.5"/>`
-    : '';
-  return `<g class="quappi">
-    <path d="M-16 10 q-22 -4 -34 -18 q-6 18 8 28 q12 6 26 -2z" fill="${dark}"/>
-    <ellipse cx="2" cy="6" rx="22" ry="18" fill="${body}"/>
-    <ellipse cx="4" cy="10" rx="13" ry="10" fill="${light}"/>
-    ${vestSvg}
-    <circle cx="5" cy="-18" r="21" fill="${body}"/>
-    <ellipse cx="-10" cy="-10" rx="4" ry="2.6" fill="#ff9aa8" opacity=".7"/><ellipse cx="22" cy="-10" rx="4" ry="2.6" fill="#ff9aa8" opacity=".7"/>
-    ${eyes}${mouth}
-    <path d="M-16 4 q-8 4 -10 10" stroke="${dark}" stroke-width="5" stroke-linecap="round" fill="none"/>
-    <path d="M22 4 q8 4 10 10" stroke="${dark}" stroke-width="5" stroke-linecap="round" fill="none"/>
-    ${ringSvg}${extra}
-  </g>`;
+  return `<g class="quappi"><g transform="scale(${QS})">${quappiInner({ mood, vest })}</g>${ringSvg}${extra}</g>`;
 }
 
-// Quappi liegend: facing 'up' = auf dem Rücken treiben, 'forward' = flach auf dem Bauch (Kopf links)
+// Quappi liegend (Kopf links): facing 'up' = auf dem Rücken treiben, 'forward' = flach auf dem Bauch
 export function quappiLying({ facing = 'up', mood = 'calm', vest = false } = {}) {
-  const body = characters.quappi.farbe;
-  const dark = shade(body, -30);
-  const light = shade(body, 55);
-  const up = facing === 'up';
-  const eyes = mood === 'calm'
-    ? (up
-      ? `<path d="M-34 -20 q5 4 10 0 M-20 -22 q5 4 10 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>`
-      : `<path d="M-44 -16 q5 4 10 0 M-30 -18 q5 4 10 0" stroke="#222" stroke-width="3" fill="none" stroke-linecap="round"/>`)
-    : (up
-      ? `<circle cx="-29" cy="-20" r="7" fill="#fff" stroke="${dark}" stroke-width="1.5"/><circle cx="-14" cy="-21" r="7" fill="#fff" stroke="${dark}" stroke-width="1.5"/><circle cx="-29" cy="-23" r="3" fill="#222"/><circle cx="-14" cy="-24" r="3" fill="#222"/>`
-      : `<circle cx="-40" cy="-16" r="7" fill="#fff" stroke="${dark}" stroke-width="1.5"/><circle cx="-26" cy="-18" r="7" fill="#fff" stroke="${dark}" stroke-width="1.5"/><circle cx="-43" cy="-16" r="3" fill="#222"/><circle cx="-29" cy="-18" r="3" fill="#222"/>`);
-  const mouth = up
-    ? `<path d="M-30 -8 q8 6 14 -2" stroke="#5b1d1d" stroke-width="3" fill="none" stroke-linecap="round"/>`
-    : `<path d="M-46 -4 q6 4 12 0" stroke="#5b1d1d" stroke-width="3" fill="none" stroke-linecap="round"/>`;
-  const vestSvg = vest ? `<rect x="-6" y="-12" width="26" height="20" rx="6" fill="#ff8c1a" stroke="#c45f00" stroke-width="2"/>` : '';
-  return `<g class="quappi lying">
-    <path d="M26 0 q20 -8 34 -2 q-8 14 -34 10z" fill="${dark}"/>
-    <ellipse cx="6" cy="0" rx="26" ry="12" fill="${body}"/>
-    <ellipse cx="8" cy="${up ? -4 : 4}" rx="16" ry="6" fill="${light}"/>
-    ${vestSvg}
-    <circle cx="${up ? -22 : -32}" cy="-8" r="18" fill="${body}"/>
-    <ellipse cx="${up ? -36 : -44}" cy="-4" rx="4" ry="2.4" fill="#ff9aa8" opacity=".7"/>
-    ${eyes}${mouth}
-    <path d="M-4 8 q-6 8 -14 8 M16 8 q6 8 14 8" stroke="${dark}" stroke-width="5" stroke-linecap="round" fill="none"/>
-  </g>`;
+  const tilt = facing === 'up' ? -8 : 0;
+  return `<g class="quappi lying"><g transform="rotate(${tilt}) scale(${-QS} ${QS})">${quappiInner({ mood, vest })}</g></g>`;
 }
 
-// ---------- Flossi (Fisch) ----------
 export function flossi({ mood = 'happy' } = {}) {
   const c = characters.freund.farbe;
   const mouth = mood === 'sad'
@@ -189,7 +119,7 @@ export function trainerPortrait(id, size = 64) {
 }
 
 export function quappiPortrait(size = 64, mood = 'happy') {
-  return `<svg viewBox="-55 -50 100 80" width="${size}" height="${size}" aria-hidden="true">${quappi({ mood })}</svg>`;
+  return `<svg viewBox="-24 -42 64 56" width="${size}" height="${size}" aria-hidden="true">${quappi({ mood })}</svg>`;
 }
 
 // ---------- Requisiten ----------

@@ -1,4 +1,4 @@
-// Lilly und Mehrshad: sportliche Figuren mit realistischen Proportionen.
+// Trainer als sportliche Figuren mit realistischen Proportionen.
 // Ursprung zwischen den Füßen, Höhe ca. 195 (wird in art.js auf die Höhe der anderen Trainer skaliert).
 const LOGO = './quappi-logo.png';
 const NAVY = '#1d3160', NAVYD = '#14244a', NAVYL = '#2a4378';
@@ -7,13 +7,28 @@ const f = (n) => +n.toFixed(2);
 const P = {
   lilly: {
     skin: '#f3cdb0', skinD: '#e0ad8c', hair: '#3b2219', hairL: '#6a4230', hairD: '#2a170f',
-    iris: '#5a3a22', lip: '#d8697a', sh: 20, arm: 3.4, fore: 2.8, hand: 3.3, thigh: 7.6, calf: 4.4,
+    iris: '#6b4426', lip: '#d8697a', style: 'straight', sh: 20, arm: 3.4, fore: 2.8, hand: 3.3, thigh: 7.6, calf: 4.4,
     waist: 12.6, hip: 15.2, shorts: '#1f2533', tall: 1.05, female: true,
   },
   mehrshad: {
     skin: '#e0b08a', skinD: '#c8936d', hair: '#15100e', hairL: '#4a3a32', hairD: '#0a0706',
-    iris: '#2f1a10', lip: '#9c4f45', sh: 26.5, arm: 5, fore: 3.8, hand: 4.1, thigh: 9, calf: 5.2,
+    iris: '#2f1a10', lip: '#9c4f45', style: 'swept', sh: 26.5, arm: 5, fore: 3.8, hand: 4.1, thigh: 9, calf: 5.2,
     waist: 16, hip: 16.6, shorts: '#22314f', tall: 1, female: false,
+  },
+  linus: {
+    skin: '#f6d5bc', skinD: '#e3b394', hair: '#6a4a32', hairL: '#93704f', hairD: '#46301f',
+    iris: '#4f5f6b', lip: '#b8665c', style: 'fringe', sh: 25, arm: 4.6, fore: 3.6, hand: 3.9, thigh: 8.6, calf: 5,
+    waist: 15.4, hip: 16, shorts: '#22314f', tall: 1.03, female: false,
+  },
+  lina: {
+    skin: '#f8d8c2', skinD: '#e6b89a', hair: '#e2bb6a', hairL: '#f6dc98', hairD: '#b98f45', brow: '#a8803f',
+    iris: '#3f6f94', lip: '#d8697a', style: 'wavy', sh: 19.6, arm: 3.3, fore: 2.7, hand: 3.2, thigh: 7.4, calf: 4.3,
+    waist: 12.4, hip: 15, shorts: '#1f2533', tall: 1, female: true,
+  },
+  laura: {
+    skin: '#f8d8c2', skinD: '#e6b89a', hair: '#c9703a', hairL: '#e8955a', hairD: '#97471f', brow: '#9a5a32',
+    iris: '#5b7a3c', lip: '#d8697a', style: 'wavy', glasses: 'round', freckles: true, sh: 19.6, arm: 3.3, fore: 2.7, hand: 3.2, thigh: 7.4, calf: 4.3,
+    waist: 12.4, hip: 15, shorts: '#1f2533', tall: 1, female: true,
   },
 };
 
@@ -127,7 +142,7 @@ function face(p, who, mood = 'happy') {
   };
   const brows = p.female
     ? `<path d="M-8.6 -171.2 Q-5.4 -173.8 -1.8 -172.2 M1.8 -172.2 Q5.4 -173.8 8.6 -171.2" stroke="${p.hair}" stroke-width="1.15" fill="none" stroke-linecap="round"/>`
-    : `<path d="M-9.4 -171.4 Q-6 -174.4 -1.8 -172.6 L-2 -171.4 Q-5.6 -172.6 -9.2 -170.4Z M9.4 -171.4 Q6 -174.4 1.8 -172.6 L2 -171.4 Q5.6 -172.6 9.2 -170.4Z" fill="${p.hair}" stroke="${p.hair}" stroke-width=".7" stroke-linejoin="round"/>`;
+    : `<path d="M-9.4 -171.4 Q-6 -174.4 -1.8 -172.6 L-2 -171.4 Q-5.6 -172.6 -9.2 -170.4Z M9.4 -171.4 Q6 -174.4 1.8 -172.6 L2 -171.4 Q5.6 -172.6 9.2 -170.4Z" fill="${p.brow || p.hair}" stroke="${p.brow || p.hair}" stroke-width=".7" stroke-linejoin="round"/>`;
   const nose = `<path d="M-.4 -167 Q.9 -162.6 1.6 -161 Q.4 -159.8 -1.4 -160.4" stroke="${sd}" stroke-width=".9" fill="none" stroke-linecap="round"/>`;
   const my = p.female ? -155.2 : -155;
   const mouth = `<path d="M-5.2 ${my} Q0 ${my + 6.4} 5.2 ${my} Q0 ${my + 1} -5.2 ${my}Z" fill="#7c2a2a"/>
@@ -149,12 +164,12 @@ function face(p, who, mood = 'happy') {
     const feye = (x) => {
       const d = x < 0 ? -1 : 1, y = -167;
       return `<path d="M${x - 3.4} ${y} Q${x} ${y - 3.9} ${x + 3.4} ${y} Q${x} ${y + 2.3} ${x - 3.4} ${y}Z" fill="#fff"/>
-        <circle cx="${x + .1}" cy="${y - .4}" r="2.15" fill="#6b4426"/><circle cx="${x + .1}" cy="${y - .4}" r="1.05" fill="#1a0e08"/>
+        <circle cx="${x + .1}" cy="${y - .4}" r="2.15" fill="${p.iris}"/><circle cx="${x + .1}" cy="${y - .4}" r="1.05" fill="#1a0e08"/>
         <circle cx="${x + .85}" cy="${y - 1.2}" r=".7" fill="#fff"/><circle cx="${x - .6}" cy="${y + .5}" r=".3" fill="#fff" opacity=".8"/>
         <path d="M${x - 3.6} ${y + .3} Q${x - 1} ${y - 4.3} ${x + 3.4} ${y - .4} Q${x + d * 0 + 3.9} ${y - .9} ${x + 4.4} ${y - 1.9} Q${x + 3.6} ${y + .2} ${x + 3.2} ${y + .2} Q${x} ${y - 3.2} ${x - 3.6} ${y + .3}Z" fill="#1e120b" transform="${d < 0 ? `translate(${2 * x} 0) scale(-1 1)` : ''}"/>
         <path d="M${x - 2.4} ${y + 2.1} Q${x} ${y + 2.8} ${x + 2.4} ${y + 2.1}" stroke="${sd}" stroke-width=".4" fill="none" opacity=".8"/>`;
     };
-    const fbrows = `<path d="M-8.8 -171 Q-6 -173.9 -2 -172.6 M2 -172.6 Q6 -173.9 8.8 -171" stroke="#4a2a1c" stroke-width="1" fill="none" stroke-linecap="round"/>`;
+    const fbrows = `<path d="M-8.8 -171 Q-6 -173.9 -2 -172.6 M2 -172.6 Q6 -173.9 8.8 -171" stroke="${p.brow || '#4a2a1c'}" stroke-width="1" fill="none" stroke-linecap="round"/>`;
     const fnose = `<path d="M.5 -164.6 Q1.4 -161.8 .6 -161 M-1.3 -160.9 q.6 .4 1.2 .1" stroke="${sd}" stroke-width=".75" fill="none" stroke-linecap="round"/>`;
     const fmouth = `<path d="M-4.8 -157.2 Q-2.4 -154.6 0 -154.6 Q2.4 -154.6 4.8 -157.2 Q3 -152.6 0 -152.4 Q-3 -152.6 -4.8 -157.2Z" fill="${L}"/>
       <path d="M-4.8 -157.2 Q-2.4 -157.4 -1.2 -157 Q0 -157.4 1.2 -157 Q2.4 -157.4 4.8 -157.2 Q2.6 -155.6 0 -155.6 Q-2.6 -155.6 -4.8 -157.2Z" fill="${LD}"/>
@@ -169,32 +184,112 @@ function face(p, who, mood = 'happy') {
 // Staunender Mund
 const oMouth = (p) => `<ellipse cx="0" cy="-154.4" rx="2.6" ry="3.2" fill="#7c2a2a"/>${p.female ? `<ellipse cx="0" cy="-154.4" rx="3.2" ry="3.8" fill="none" stroke="#d76878" stroke-width=".9"/>` : ''}`;
 
-function hairBack(p, who) {
-  if (who === 'lilly') {
-    return `<path d="M0 -188.6 Q-17.4 -188.6 -16.4 -168 Q-16.4 -154 -18.6 -140 Q-20.6 -128 -19 -116 L19 -116 Q20.6 -128 18.6 -140 Q16.4 -154 16.4 -168 Q17.4 -188.6 0 -188.6Z" fill="${p.hairD}"/>`;
+function hairBack(p) {
+  const d = p.hairD;
+  switch (p.style) {
+    case 'straight':
+      return `<path d="M0 -188.6 Q-17.4 -188.6 -16.4 -168 Q-16.4 -154 -18.6 -140 Q-20.6 -128 -19 -116 L19 -116 Q20.6 -128 18.6 -140 Q16.4 -154 16.4 -168 Q17.4 -188.6 0 -188.6Z" fill="${d}"/>`;
+    case 'wavy':
+    case 'bun':
+      return `<path d="M0 -189 Q-18 -189 -17 -170 Q-19.6 -160 -17.6 -150 Q-21.6 -140 -19 -130 Q-21.6 -122 -18 -114 L18 -114 Q21.6 -122 19 -130 Q21.6 -140 17.6 -150 Q19.6 -160 17 -170 Q18 -189 0 -189Z" fill="${d}"/>`;
+    case 'ponytail':
+      return `<path d="M10 -188 Q22 -186 21 -170 Q20.4 -156 23 -144 Q24 -134 19.6 -126 Q16.4 -138 15.8 -150 Q15.2 -164 12 -176Z" fill="${p.hair}"/>
+        <path d="M18 -170 q1 12 3.6 24" stroke="${p.hairL}" stroke-width=".8" fill="none" stroke-linecap="round"/>`;
+    case 'braid':
+      return `<path d="M0 -188.6 Q-17 -188.6 -16 -168 Q-16 -158 -14 -150 L14 -150 Q16 -158 16 -168 Q17 -188.6 0 -188.6Z" fill="${d}"/>`;
+    default:
+      return '';
   }
-  return '';
 }
 
-function hairFront(p, who, { goggles = false, headband = false } = {}) {
-  if (who === 'lilly') {
-    const h = p.hair, l = p.hairL;
-    // Mittelscheitel, glatte lange Haare; eine Strähne über die rechte Schulter (Betrachter links) nach vorn
-    let o = `<path d="M.8 -186.6 Q-11 -187 -13.2 -176 Q-14.2 -168 -13.8 -160 Q-13.4 -150 -16 -142 Q-18.6 -134 -17.6 -122 Q-15 -119.4 -11.4 -120.4 Q-10.6 -132 -10.4 -142 Q-10.2 -150 -11.6 -158 Q-12.4 -170 -9.4 -177 Q-5 -183.4 .8 -186.6Z" fill="${h}"/>
-      <path d="M.8 -186.6 Q11.4 -187 13.4 -176 Q14.4 -168 13.8 -160 Q13.6 -153 15.6 -147.4 L11.6 -147 Q11.4 -151 11.6 -158 Q12.4 -170 9.6 -177 Q5.6 -183.4 .8 -186.6Z" fill="${h}"/>
-      <path d="M.8 -186.4 Q-7.6 -186 -10.6 -177 M-12.4 -162 Q-12 -148 -14.6 -138 M-13.6 -134 q-1.2 7 -.4 12 M.8 -186.4 Q7.8 -186 10.8 -177 M12.4 -162 Q12.6 -152 14 -148" stroke="${l}" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".9"/>`;
-    if (headband) o += `<path d="M-13.4 -176.6 Q0 -186 13.4 -176.6" stroke="#ff7a8a" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-    if (goggles) o += goggleSvg(-183.4);
-    return o;
-  }
-  // Mehrshad: voluminöse, nach hinten gekämmte schwarze Wellen, sichtbarer Haaransatz
+function hairFront(p, opts = {}) {
   const h = p.hair, l = p.hairL;
-  let o = `<path d="M-12.6 -170 Q-14.8 -176 -14 -182.6 Q-12.6 -190.6 -5 -193.6 Q1 -196.2 7.6 -194 Q14.4 -191 15.2 -183 Q15.2 -175.6 12.6 -170 L11.6 -169.6 Q11.4 -174 8.4 -178.4 Q4.4 -181.8 -1.6 -181.2 Q-8.4 -180.6 -10.8 -175.4 Q-11.8 -172 -11.6 -169.6Z" fill="${h}"/>
-    <path d="M-10.6 -177 Q-11 -186 -5.6 -189.6 Q-1 -192 3.4 -191 Q-3 -189 -5.4 -184.4 Q-7.4 -180.4 -10.6 -177Z" fill="${l}" opacity=".55"/>
-    <path d="M-8.4 -182 Q-5.4 -190 2.6 -192.4 M-3.6 -181.6 Q-.6 -188.4 7.6 -190.4 M1.6 -181.4 Q5.6 -186.6 12.2 -186.4 M6.6 -193.4 Q12.4 -191.6 14 -185.6 M-13.4 -178 Q-13 -184 -10 -188" stroke="${l}" stroke-width=".85" fill="none" stroke-linecap="round"/>`;
-  if (goggles) o += goggleSvg(-186);
+  let o = '';
+  switch (p.style) {
+    case 'straight':
+      // Mittelscheitel, glatte lange Haare; eine Strähne über die Schulter nach vorn
+      o = `<path d="M.8 -186.6 Q-11 -187 -13.2 -176 Q-14.2 -168 -13.8 -160 Q-13.4 -150 -16 -142 Q-18.6 -134 -17.6 -122 Q-15 -119.4 -11.4 -120.4 Q-10.6 -132 -10.4 -142 Q-10.2 -150 -11.6 -158 Q-12.4 -170 -9.4 -177 Q-5 -183.4 .8 -186.6Z" fill="${h}"/>
+        <path d="M.8 -186.6 Q11.4 -187 13.4 -176 Q14.4 -168 13.8 -160 Q13.6 -153 15.6 -147.4 L11.6 -147 Q11.4 -151 11.6 -158 Q12.4 -170 9.6 -177 Q5.6 -183.4 .8 -186.6Z" fill="${h}"/>
+        <path d="M.8 -186.4 Q-7.6 -186 -10.6 -177 M-12.4 -162 Q-12 -148 -14.6 -138 M-13.6 -134 q-1.2 7 -.4 12 M.8 -186.4 Q7.8 -186 10.8 -177 M12.4 -162 Q12.6 -152 14 -148" stroke="${l}" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".9"/>`;
+      break;
+    case 'wavy':
+      // Seitenscheitel, lange Wellen, die das Gesicht einrahmen
+      o = `<path d="M-3.4 -187 Q-12.6 -186.4 -13.8 -176 Q-15.6 -168 -13.2 -160 Q-15.8 -152 -13.4 -145 Q-16.4 -138 -14.4 -131 Q-12.6 -134 -10.8 -140 Q-12.8 -148 -10.6 -154 Q-12.6 -161 -11.4 -168 Q-11 -176 -7.4 -181 Q-5 -184 -3.4 -187Z" fill="${h}"/>
+        <path d="M-3.4 -187 Q10 -188.4 13.6 -177 Q15.4 -169 13.4 -161 Q15.8 -153 13.6 -147 L11.6 -148.4 Q12.8 -154 11.2 -160 Q12.6 -168 10.4 -175 Q7 -181 -1 -182.6 Q-7 -181.6 -10.4 -176.6 Q-6.8 -185 -3.4 -187Z" fill="${h}"/>
+        <path d="M-3.2 -186.6 Q5 -186 10.4 -178 M-12.6 -170 Q-14.4 -164 -12.4 -159 M-12.6 -151 q-1.6 4 -.6 8 M12.4 -166 q1.4 3 .4 7" stroke="${l}" stroke-width=".8" fill="none" stroke-linecap="round"/>`;
+      break;
+    case 'ponytail':
+    case 'bun':
+      // eng anliegend nach hinten, Haaransatz sichtbar
+      o = `<path d="M-12.4 -164 Q-14.6 -186 0 -187.6 Q14.6 -186 12.4 -164 L11.4 -166 Q11.2 -177 6 -180.6 Q0 -182.6 -6 -180.6 Q-11.2 -177 -11.4 -166Z" fill="${h}"/>
+        <path d="M-9 -180 Q-4 -186 4 -186.4 M-6 -181.6 Q0 -184.8 9.6 -182" stroke="${l}" stroke-width=".8" fill="none" stroke-linecap="round"/>`;
+      if (p.style === 'ponytail') o += `<ellipse cx="12.6" cy="-185" rx="1.6" ry="2.6" transform="rotate(-30 12.6 -185)" fill="${opts.tie || '#ff7a8a'}"/>`;
+      else o += `<circle cx="0" cy="-191" r="6" fill="${h}"/><path d="M-4 -192 q4 -4 8 0 M-3 -189 q3 2 6 0" stroke="${l}" stroke-width=".8" fill="none" stroke-linecap="round"/><path d="M-5.4 -186.6 q5.4 2 10.8 0" stroke="${opts.tie || '#ff7a8a'}" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+      break;
+    case 'braid': {
+      o = `<path d="M-.4 -187.4 Q-12.6 -187 -13.4 -174 Q-13.8 -166 -13 -158 L-11.4 -160 Q-11.6 -170 -8.6 -177 Q-5 -183 -.4 -187.4Z M-.4 -187.4 Q12.6 -187 13.4 -174 Q13.8 -166 13 -158 L11.4 -160 Q11.6 -170 8.6 -177 Q5 -183 -.4 -187.4Z" fill="${h}"/>`;
+      // Zopf über der Schulter
+      for (let i = 0; i < 6; i++) {
+        const y = -156 + i * 6.4, x = -15.4 - i * .5, w = 3.8 - i * .25;
+        o += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(w)}" ry="3.8" fill="${h}"/><path d="M${f(x - w * .8)} ${f(y - 1)} q${f(w * .8)} 2.6 ${f(w * 1.6)} 0" stroke="${p.hairD}" stroke-width=".6" fill="none"/>`;
+      }
+      o += `<rect x="-19" y="-121" width="4.6" height="2" rx="1" fill="${opts.tie || '#ff7a8a'}"/><path d="M-18.6 -119 l-1 5 M-16.8 -119 v5.4 M-15 -119 l1 5" stroke="${h}" stroke-width="1.4" stroke-linecap="round"/>`;
+      break;
+    }
+    case 'fringe': {
+      // volles, leicht welliges Deckhaar mit Pony, der locker in die Stirn fällt
+      const sw = p.sweep || 0, v = p.volume || 0;
+      // weiche Wellenkante des Ponys (von rechts nach links)
+      const xs = [10.8, 6.4, 2, -2.6, -7, -11];
+      let tp = '';
+      for (let i = 1; i < xs.length; i++) {
+        const x0 = xs[i - 1], x1 = xs[i], mx = (x0 + x1) / 2 - sw * 1.2, low = -175 + sw * .4 * (i % 2);
+        tp += `Q${f(mx)} ${f(low + 1.4)} ${f(x1)} ${f(-178.4 - sw * .3)} `;
+      }
+      o = `<path d="M-12.8 -167 Q-15 -178 -13.6 -186 Q-11.6 -${193 + v} -2 -${195 + v} Q6 -${196.4 + v} 11.4 -${192 + v} Q15.4 -187 14.4 -178 Q14 -172 12.8 -167 L11.8 -168 Q11.8 -173 10.8 -178.4 ${tp}Q-11.6 -173 -11.8 -168Z" fill="${h}"/>
+        <path d="M-9 -${189 + v} Q-6 -184 -7.6 -179 M-4 -${192 + v} Q-1 -185 -2.6 -180 M1.6 -${193 + v} Q4 -186 3.2 -180.4 M7 -${191 + v} Q9.6 -185 8.4 -179.6 M11.6 -187 Q13 -182 11.8 -178" stroke="${l}" stroke-width=".8" fill="none" stroke-linecap="round"/>
+        <path d="M-12.6 -183 Q-9 -${192 + v} 0 -${193.6 + v}" stroke="${p.hairD}" stroke-width=".7" fill="none" opacity=".6"/>`;
+      break;
+    }
+    case 'sidepart':
+      o = `<path d="M-12.6 -168 Q-14 -178 -12.2 -186 Q-8 -193 1 -193.4 Q10.4 -193 13.6 -186 Q14.8 -178 12.6 -168 L11.6 -169 Q11.4 -176 8.4 -179.6 Q3 -182.6 -4.6 -181 Q-9 -179.6 -10.8 -175.4 Q-11.6 -172 -11.6 -169Z" fill="${h}"/>
+        <path d="M-4.6 -181.4 Q1 -189 12.4 -184 Q4 -186.6 -4.6 -181.4Z" fill="${l}" opacity=".6"/>
+        <path d="M-5 -182 Q-6 -188 -9.6 -190 M-2 -183.4 Q3 -190 11 -188.6 M-11.4 -178 Q-12 -184 -9 -188.6" stroke="${l}" stroke-width=".8" fill="none" stroke-linecap="round"/>`;
+      break;
+    case 'quiff':
+      o = `<path d="M-12.6 -168 Q-14.6 -178 -13 -185 L-10.4 -190.6 L-7.4 -189.4 L-4.6 -195 L-1 -191 L3 -196.6 L6 -191.4 L10.4 -194 L12 -188 Q15 -178 12.6 -168 L11.6 -169 Q11.2 -176 7.4 -179.4 Q0 -182 -7.2 -179.4 Q-11 -176 -11.6 -169Z" fill="${h}"/>
+        <path d="M-6 -181 L-4.4 -190 M-1 -181.6 L2.4 -192 M4.4 -181 L9.6 -190" stroke="${l}" stroke-width=".8" stroke-linecap="round"/>`;
+      break;
+    case 'crop':
+      o = `<path d="M-12.6 -168 Q-13.8 -185 0 -188.6 Q13.8 -185 12.6 -168 L11.6 -169.4 Q11 -178.4 0 -181.4 Q-11 -178.4 -11.6 -169.4Z" fill="${h}"/>
+        <path d="M-8 -183 q4 -2.4 8 -2.6 M2 -185 q5 .4 8 3" stroke="${l}" stroke-width=".7" fill="none" stroke-linecap="round" opacity=".8"/>`;
+      break;
+    default:
+      // swept: voluminöse, nach hinten gekämmte Wellen, sichtbarer Haaransatz
+      o = `<path d="M-12.6 -170 Q-14.8 -176 -14 -182.6 Q-12.6 -190.6 -5 -193.6 Q1 -196.2 7.6 -194 Q14.4 -191 15.2 -183 Q15.2 -175.6 12.6 -170 L11.6 -169.6 Q11.4 -174 8.4 -178.4 Q4.4 -181.8 -1.6 -181.2 Q-8.4 -180.6 -10.8 -175.4 Q-11.8 -172 -11.6 -169.6Z" fill="${h}"/>
+        <path d="M-10.6 -177 Q-11 -186 -5.6 -189.6 Q-1 -192 3.4 -191 Q-3 -189 -5.4 -184.4 Q-7.4 -180.4 -10.6 -177Z" fill="${l}" opacity=".55"/>
+        <path d="M-8.4 -182 Q-5.4 -190 2.6 -192.4 M-3.6 -181.6 Q-.6 -188.4 7.6 -190.4 M1.6 -181.4 Q5.6 -186.6 12.2 -186.4 M6.6 -193.4 Q12.4 -191.6 14 -185.6 M-13.4 -178 Q-13 -184 -10 -188" stroke="${l}" stroke-width=".85" fill="none" stroke-linecap="round"/>`;
+  }
+  if (opts.goggles) o += goggleSvg(p.female ? -183.4 : -186);
   return o;
 }
+
+// Brille: 'round' | 'cat'
+function glassesSvg(p) {
+  const c = p.glassesColor || '#7a4a2a';
+  if (p.glasses === 'cat') {
+    const lens = (x, d) => `<path d="M${x - 4.4 * d} -168.6 Q${x} -170.6 ${x + 4.2 * d} -169.4 Q${x + 5.2 * d} -170.6 ${x + 5.4 * d} -171.4 Q${x + 4.8 * d} -164.4 ${x} -164 Q${x - 4.2 * d} -164.4 ${x - 4.4 * d} -168.6Z" fill="#fff" fill-opacity=".15" stroke="${c}" stroke-width="1.1" stroke-linejoin="round"/>`;
+    return `${lens(-5, -1)}${lens(5, 1)}<path d="M-1 -168.2 q1 -1 2 0" stroke="${c}" stroke-width="1" fill="none"/>`;
+  }
+  return `<g fill="#fff" fill-opacity=".15" stroke="${c}" stroke-width="1.1"><circle cx="-5" cy="-167" r="4"/><circle cx="5" cy="-167" r="4"/></g><path d="M-1 -167.6 q1 -1.2 2 0 M-9 -167.6 l-3.4 -.8 M9 -167.6 l3.4 -.8" stroke="${c}" stroke-width="1" fill="none"/>`;
+}
+
+function frecklesSvg(p) {
+  const pts = [[-8, -162.4], [-6.4, -161.2], [-9.2, -160.8], [-7.2, -159.6], [8, -162.4], [6.4, -161.2], [9.2, -160.8], [7.2, -159.6], [-1.4, -163], [1.4, -163.2]];
+  return pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r=".38" fill="${p.freckleColor || '#c47a4f'}" opacity=".75"/>`).join('');
+}
+
+const stubbleSvg = (p) => `<path d="M-12 -164 L-11.8 -160 Q-11.2 -153.6 -7.6 -150 Q-3.8 -147.2 0 -147.2 Q3.8 -147.2 7.6 -150 Q11.2 -153.6 11.8 -160 L12 -164 Q10.6 -157.4 7 -154.6 Q3.6 -152 0 -152.4 Q-3.6 -152 -7 -154.6 Q-10.6 -157.4 -12 -164Z" fill="${p.hairD}" opacity=".16"/>`;
 
 function goggleSvg(y) {
   return `<path d="M-13.6 ${y + 4} Q0 ${y - 3} 13.6 ${y + 4}" stroke="#1f7fd0" stroke-width="1.4" fill="none"/>
@@ -204,7 +299,8 @@ function goggleSvg(y) {
 
 function head(p, who, opts = {}) {
   const F = face(p, who, opts.mood);
-  return `${F.ears}${F.shape}${F.shadeR}${F.beard}${F.blush}${F.brows}${F.eyes}${F.nose}${F.mouth}${hairFront(p, who, opts)}`;
+  const extra = `${p.freckles ? frecklesSvg(p) : ''}${p.stubble ? stubbleSvg(p) : ''}`;
+  return `${F.ears}${F.shape}${F.shadeR}${F.beard}${extra}${F.blush}${F.brows}${F.eyes}${F.nose}${F.mouth}${p.glasses ? glassesSvg(p) : ''}${hairFront(p, opts)}`;
 }
 
 
@@ -216,9 +312,10 @@ function pointHand(p, W) {
 }
 
 // Ganze Figur. pose: stand | wave | cheer | thumb (Hände in der Hüfte) | point
-export function sportTrainer(who, { pose = 'stand', mood = 'happy' } = {}) {
-  const p = P[who];
-  if (!p) return '';
+// look: optionale Abweichungen (z. B. { style: 'ponytail', glasses: 'cat' }) für Entwürfe
+export function sportTrainer(who, { pose = 'stand', mood = 'happy', look = {} } = {}) {
+  if (!P[who]) return '';
+  const p = { ...P[who], ...look };
   const sh = p.sh - 2.4, S = (d) => [d * sh, -141];
   const watch = who === 'mehrshad';
   const hang = (d, o = {}) => arm(p, S(d), [d * (sh + 3.4), -114], [d * (sh + 2.2), -90], { side: d, ...o });
@@ -233,16 +330,16 @@ export function sportTrainer(who, { pose = 'stand', mood = 'happy' } = {}) {
     const E = [sh + 13, -128], W = [sh + 27, -127];
     right = arm(p, S(1), E, W, { side: 1, hand: 'none' }) + pointHand(p, W);
   } else { left = hang(-1, { watch }); right = hang(1); }
-  const opts = { mood, goggles: who === 'lilly' };
-  return `<g transform="scale(${p.tall})">${hairBack(p, who)}${legs(p)}${torso(p)}${left}${right}${head(p, who, opts)}</g>`;
+  const opts = { mood, goggles: p.goggles ?? who === 'lilly', tie: p.tie };
+  return `<g transform="scale(${p.tall})">${hairBack(p)}${legs(p)}${torso(p)}${left}${right}${head(p, who, opts)}</g>`;
 }
 
 export const SPORT_SCALE = 0.7;
 export const isSportTrainer = (id) => id in P;
 
 // Rundes Kopf-und-Schulter-Porträt
-export function sportPortrait(who, size = 64) {
-  const p = P[who];
-  const dy = who === 'lilly' ? 2.6 : -5;
-  return `<svg viewBox="-28 -200 56 56" width="${size}" height="${size}" aria-hidden="true"><g transform="translate(0 ${dy})">${sportTrainer(who)}</g></svg>`;
+export function sportPortrait(who, size = 64, look = {}) {
+  const p = { ...P[who], ...look };
+  const dy = 166 * p.tall - 171.5;
+  return `<svg viewBox="-28 -200 56 56" width="${size}" height="${size}" aria-hidden="true"><g transform="translate(0 ${f(dy)})">${sportTrainer(who, { look })}</g></svg>`;
 }
