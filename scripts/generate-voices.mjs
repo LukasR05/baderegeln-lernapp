@@ -7,11 +7,12 @@
 // Der Schlüssel gehört NIE ins Repository. Auf GitHub liegt er als Secret
 // "ELEVENLABS_API_KEY" (siehe README) und wird nur im Workflow benutzt.
 import { readFileSync, writeFileSync, readdirSync, unlinkSync, mkdirSync, existsSync } from 'node:fs';
-import { collectLines, voiceOf } from '../src/voice-lines.js';
+import { collectLines, voiceOf, audioKey } from '../src/voice-lines.js';
 
 const DIR = 'public/audio';
 const dry = process.argv.includes('--dry-run');
 const key = process.env.ELEVENLABS_API_KEY;
+const API = process.env.ELEVENLABS_API_URL || 'https://api.elevenlabs.io';
 
 const rules = JSON.parse(readFileSync('src/content/rules.json', 'utf8'));
 const characters = JSON.parse(readFileSync('src/content/characters.json', 'utf8'));
@@ -20,17 +21,23 @@ const lines = collectLines(rules, characters);
 mkdirSync(DIR, { recursive: true });
 
 const has = (k) => existsSync(`${DIR}/${k}.mp3`);
-const missing = lines.filter((l) => !has(l.key));
+// Ersatz-Schlüssel: Datei, die mit der Ersatzstimme erzeugt wurde
+for (const l of lines) {
+  const v = voiceOf(characters, l.who);
+  l.altKey = v.ersatz ? audioKey(characters, l.who, l.text, v.ersatz) : null;
+}
+const present = (l) => has(l.key) || (l.altKey && has(l.altKey));
+const missing = lines.filter((l) => !present(l));
 const chars = missing.reduce((a, l) => a + l.text.length, 0);
 console.log(`${lines.length} Sätze insgesamt, ${missing.length} fehlen noch (${chars} Zeichen ≈ ${chars} Credits).`);
 
 function writeManifest() {
-  const wanted = new Set(lines.map((l) => l.key));
+  const wanted = new Set(lines.flatMap((l) => [l.key, l.altKey]).filter(Boolean));
   // Alte Dateien (geänderte Texte/Stimmen) aufräumen
   for (const f of readdirSync(DIR)) {
     if (f.endsWith('.mp3') && !wanted.has(f.slice(0, -4))) unlinkSync(`${DIR}/${f}`);
   }
-  const files = lines.filter((l) => has(l.key)).map((l) => l.key).sort();
+  const files = lines.flatMap((l) => (has(l.key) ? [l.key] : l.altKey && has(l.altKey) ? [l.altKey] : [])).sort();
   writeFileSync(`${DIR}/manifest.json`, JSON.stringify({ files }, null, 0) + '\n');
   console.log(`manifest.json: ${files.length} von ${lines.length} Sätzen haben eine Audiodatei.`);
 }
@@ -48,11 +55,27 @@ if (!key) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let stopReason = '';
 
+const broken = new Set(); // Stimmen, die mit diesem Konto nicht gehen (z. B. Library-Stimme im Gratis-Tarif)
+
 async function tts(line) {
   const v = voiceOf(characters, line.who);
-  if (!v.elevenlabs) throw new Error(`Keine Stimme (stimme.elevenlabs) für "${line.who}" in characters.json`);
+  if (v.elevenlabs && !broken.has(v.elevenlabs)) {
+    try {
+      return await ttsWith(line, v.elevenlabs, line.key);
+    } catch (e) {
+      if (!e.voiceProblem || !v.ersatz) throw e;
+      broken.add(v.elevenlabs);
+      console.log(`::warning::Stimme ${v.elevenlabs} für "${line.who}" geht nicht (${e.message}). Nutze Ersatzstimme ${v.ersatz}.`);
+    }
+  }
+  if (!v.ersatz) throw new Error(`Keine Stimme (stimme.elevenlabs) für "${line.who}" in characters.json`);
+  return ttsWith(line, v.ersatz, line.altKey);
+}
+
+async function ttsWith(line, voiceId, fileKey) {
+  const v = voiceOf(characters, line.who);
   for (let attempt = 0; attempt < 5; attempt++) {
-    const res = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${v.elevenlabs}?output_format=mp3_44100_64`, {
+    const res = await fetch(`${API}/v1/text-to-speech/${voiceId}?output_format=mp3_44100_64`, {
       method: 'POST',
       headers: { 'xi-api-key': key, 'Content-Type': 'application/json', Accept: 'audio/mpeg' },
       body: JSON.stringify({
@@ -62,7 +85,7 @@ async function tts(line) {
       }),
     });
     if (res.ok) {
-      writeFileSync(`${DIR}/${line.key}.mp3`, Buffer.from(await res.arrayBuffer()));
+      writeFileSync(`${DIR}/${fileKey}.mp3`, Buffer.from(await res.arrayBuffer()));
       return;
     }
     const body = await res.text();
@@ -72,8 +95,11 @@ async function tts(line) {
     }
     if (/quota|credit/i.test(body)) stopReason = 'Die Credits für diesen Monat sind aufgebraucht. Die übrigen Sätze nutzen die Gerätestimme, der Rest wird beim nächsten Lauf erzeugt (automatisch am 2. des Monats).';
     else if (/unusual_activity/i.test(body)) stopReason = 'ElevenLabs blockiert den Gratis-Tarif von Servern aus (unusual activity). Lösung: Stimmen einmal am eigenen Computer erzeugen (siehe README) oder Starter-Tarif.';
-    else if (res.status === 401) stopReason = 'Der API-Schlüssel wird nicht akzeptiert (401). Bitte Secret ELEVENLABS_API_KEY prüfen.';
-    else if (res.status === 404) stopReason = `Stimme "${v.elevenlabs}" für "${line.who}" nicht gefunden. Bitte Voice-ID in characters.json prüfen.`;
+    else if (/voice/i.test(body) && [400, 401, 402, 403, 404, 422].includes(res.status)) {
+      const err = new Error(`Fehler ${res.status}: ${body.slice(0, 200)}`);
+      err.voiceProblem = true;
+      throw err;
+    } else if (res.status === 401) stopReason = 'Der API-Schlüssel wird nicht akzeptiert (401). Bitte Secret ELEVENLABS_API_KEY prüfen.';
     else stopReason = `Fehler ${res.status}: ${body.slice(0, 300)}`;
     throw new Error(stopReason);
   }

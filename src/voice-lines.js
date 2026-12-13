@@ -21,9 +21,10 @@ export function voiceOf(characters, who) {
 
 // Dateiname einer Audiodatei: Hash aus Stimme, Modell und Text.
 // Ändert sich Text oder Stimme, entsteht automatisch eine neue Datei.
-export function audioKey(characters, who, text) {
+// voiceId: optional andere Stimme (z. B. die Ersatzstimme "ersatz")
+export function audioKey(characters, who, text, voiceId) {
   const v = voiceOf(characters, who);
-  const s = `${v.elevenlabs || ''}|${characters.stimmenModell || ''}|${cleanText(text)}`;
+  const s = `${voiceId ?? (v.elevenlabs || '')}|${characters.stimmenModell || ''}|${cleanText(text)}`;
   let h1 = 0x811c9dc5;
   let h2 = 0x01000193;
   for (let i = 0; i < s.length; i++) {

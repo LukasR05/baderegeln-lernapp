@@ -111,7 +111,9 @@ function next(my) {
     busy = false;
     if (my === token) next(my);
   };
-  const key = audioKey(characters, item.who, item.text);
+  const v = voiceOf(characters, item.who);
+  let key = audioKey(characters, item.who, item.text);
+  if (!available.has(key) && v.ersatz) key = audioKey(characters, item.who, item.text, v.ersatz);
   if (audio && available.has(key)) {
     audio.onended = done;
     audio.onerror = () => deviceSpeak(item, done);
