@@ -220,7 +220,7 @@ export const scenes = {
     items: [
       F(300, 195, { mood: 'hurt', mood2: 'happy', at: 3.4 }, [loop('sway', 0, 0.5)]),
       B('Krampf!', 270, 120, [appear(0.2), vanish(3.3)]),
-      Q(90, 135, { mood: 'scared', mood2: 'happy', at: 3.4 }),
+      Q(135, 135, { mood: 'scared', mood2: 'happy', at: 3.4 }),
       B('Linus! Schnell!', 30, 60, [appear(0.9), vanish(3.3)]),
       G(0, 0, [T('linus', 20, 152, { pose: 'point' })], [move(240, 50, 1.6, 1.6)]),
       P('hearts', 290, 120, [appear(3.6)]),

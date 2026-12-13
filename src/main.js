@@ -122,7 +122,7 @@ function renderTeam() {
         <svg viewBox="-60 -140 120 145" class="team-fig">${trainerFigure(t.id)}</svg>
         <div><h2>${esc(t.name)}</h2><p>${esc(t.vorstellung)}</p><button class="icon-btn say-t" data-who="${t.id}" data-text="${esc(t.vorstellung)}">🔊</button></div>
       </div>`).join('')}
-      <div class="team-card"><svg viewBox="-60 -55 110 90" class="team-fig">${quappiFigure()}</svg>
+      <div class="team-card"><svg viewBox="-78 -52 126 80" class="team-fig">${quappiFigure()}</svg>
         <div><h2>${esc(characters.quappi.name)}</h2><p>${esc(characters.quappi.beschreibung)}</p><button class="icon-btn say-t" data-who="quappi" data-text="${esc(characters.quappi.beschreibung)}">🔊</button></div></div>
     </main>`;
   bindCommon();
