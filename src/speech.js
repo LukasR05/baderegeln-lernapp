@@ -69,6 +69,7 @@ export function setSpeechEnabled(on) {
 export function stop() {
   token++;
   queue = [];
+  busy = false; // wichtig: sonst bleibt die Warteschlange nach einer Unterbrechung für immer stumm
   if (audio) {
     audio.onended = null;
     audio.onerror = null;
@@ -116,9 +117,11 @@ function next(my) {
   if (!available.has(key) && v.ersatz) key = audioKey(characters, item.who, item.text, v.ersatz);
   if (audio && available.has(key)) {
     audio.onended = done;
-    audio.onerror = () => deviceSpeak(item, done);
+    // Bei Unterbrechung (stop) nicht mit der Gerätestimme weiterreden
+    const fallback = () => my === token && deviceSpeak(item, done);
+    audio.onerror = fallback;
     audio.src = `${BASE}audio/${key}.mp3`;
-    audio.play().catch(() => deviceSpeak(item, done));
+    audio.play().catch(fallback);
   } else {
     deviceSpeak(item, done);
   }
