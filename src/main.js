@@ -119,7 +119,7 @@ function renderTeam() {
   app.innerHTML = `${topbar({ title: 'Das Trainer-Team' })}
     <main class="team">
       ${characters.trainer.map((t) => `<div class="team-card ${t.hauptfigur ? 'main' : ''}">
-        <svg viewBox="-60 -135 120 140" class="team-fig">${trainerFigure(t.id)}</svg>
+        <svg viewBox="-60 -140 120 145" class="team-fig">${trainerFigure(t.id)}</svg>
         <div><h2>${esc(t.name)}</h2><p>${esc(t.vorstellung)}</p><button class="icon-btn say-t" data-who="${t.id}" data-text="${esc(t.vorstellung)}">🔊</button></div>
       </div>`).join('')}
       <div class="team-card"><svg viewBox="-60 -55 110 90" class="team-fig">${quappiFigure()}</svg>
