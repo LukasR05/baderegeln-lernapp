@@ -1,6 +1,7 @@
 // Gezeichnete Figuren und Requisiten als SVG-Strings.
 // Alle Figuren sind eigene Comic-Zeichnungen (keine Fotos).
 import characters from './content/characters.json';
+import { sportTrainer, sportPortrait, isSportTrainer, SPORT_SCALE } from './art-trainer.js';
 
 const NAVY = '#1f3a68';
 
@@ -123,6 +124,9 @@ export function flossi({ mood = 'happy' } = {}) {
 export function trainer(id, { pose = 'stand', mood = 'happy' } = {}) {
   const t = trainerById(id);
   if (!t) return '';
+  if (isSportTrainer(id)) {
+    return `<g class="trainer trainer-${id}"><g transform="scale(${SPORT_SCALE})">${sportTrainer(id, { pose, mood })}</g></g>`;
+  }
   const skin = t.haut;
   const hair = t.haar;
   const dark = shade(hair, -15);
@@ -180,6 +184,7 @@ export function trainer(id, { pose = 'stand', mood = 'happy' } = {}) {
 
 // Kopf-Porträt eines Trainers (für Sprechblasen und Urkunde)
 export function trainerPortrait(id, size = 64) {
+  if (isSportTrainer(id)) return sportPortrait(id, size);
   return `<svg viewBox="-30 -128 60 60" width="${size}" height="${size}" aria-hidden="true">${trainer(id)}</svg>`;
 }
 
