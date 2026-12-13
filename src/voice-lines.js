@@ -38,12 +38,9 @@ export function audioKey(characters, who, text) {
 export function collectLines(rules, characters) {
   const out = [];
   const add = (who, text) => text && out.push({ who, text: cleanText(text) });
+  // Reihenfolge = Reihenfolge der Erzeugung: Reichen die Credits nicht für alles,
+  // haben die ersten Stationen zuerst echte Stimmen, der Rest nutzt die Gerätestimme.
   add('lilly', rules.texte.willkommen);
-  for (const t of characters.trainer) {
-    add(t.id, t.vorstellung);
-    for (const l of t.lob || []) add(t.id, l);
-  }
-  add('quappi', characters.quappi.beschreibung);
   for (const s of rules.stationen) {
     for (const who of [s.erzaehler]) {
       add(who, s.geschichte.falsch);
@@ -57,6 +54,11 @@ export function collectLines(rules, characters) {
     add(s.helfer, s.kindgerecht);
     for (const l of characters.trainer.find((t) => t.id === s.helfer)?.lob || []) add(s.helfer, l);
   }
+  for (const t of characters.trainer) {
+    add(t.id, t.vorstellung);
+    for (const l of t.lob || []) add(t.id, l);
+  }
+  add('quappi', characters.quappi.beschreibung);
   for (const who of new Set(rules.stationen.map((s) => s.erzaehler))) for (const r of QUIZ_RIGHT) add(who, r);
   add('lilly', rules.texte.quizStart);
   add('mehrshad', rules.texte.quizEnde);

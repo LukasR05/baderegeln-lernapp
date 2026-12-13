@@ -426,6 +426,7 @@ function renderParents() {
         <h2>Datenschutz</h2>
         <p>Keine Werbung, kein Login. Der Fortschritt wird nur auf diesem Gerät gespeichert (localStorage). Das Vorlesen nutzt die Sprachausgabe des Geräts. Die App lädt keine Inhalte aus dem Internet nach und funktioniert offline.</p>
         <p>Die Trainer sind gezeichnete Comicfiguren, keine Fotos.</p>
+        <p>Stimmen erzeugt mit ElevenLabs (elevenlabs.io). Wo noch keine Audiodatei da ist, liest die Gerätestimme vor.</p>
       </section>
     </main>`;
   bindCommon();

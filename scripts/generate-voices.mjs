@@ -70,8 +70,9 @@ async function tts(line) {
       await sleep(2000 * (attempt + 1));
       continue;
     }
-    if (res.status === 401) stopReason = 'Der API-Schlüssel wird nicht akzeptiert (401). Bitte Secret ELEVENLABS_API_KEY prüfen.';
-    else if (/quota|credit/i.test(body)) stopReason = 'Die Credits sind aufgebraucht. Der Rest wird beim nächsten Lauf erzeugt (z. B. nächster Monat oder nach einem Tarif-Upgrade).';
+    if (/quota|credit/i.test(body)) stopReason = 'Die Credits für diesen Monat sind aufgebraucht. Die übrigen Sätze nutzen die Gerätestimme, der Rest wird beim nächsten Lauf erzeugt (automatisch am 2. des Monats).';
+    else if (/unusual_activity/i.test(body)) stopReason = 'ElevenLabs blockiert den Gratis-Tarif von Servern aus (unusual activity). Lösung: Stimmen einmal am eigenen Computer erzeugen (siehe README) oder Starter-Tarif.';
+    else if (res.status === 401) stopReason = 'Der API-Schlüssel wird nicht akzeptiert (401). Bitte Secret ELEVENLABS_API_KEY prüfen.';
     else if (res.status === 404) stopReason = `Stimme "${v.elevenlabs}" für "${line.who}" nicht gefunden. Bitte Voice-ID in characters.json prüfen.`;
     else stopReason = `Fehler ${res.status}: ${body.slice(0, 300)}`;
     throw new Error(stopReason);
@@ -93,7 +94,7 @@ async function worker() {
     }
   }
 }
-await Promise.all([worker(), worker()]);
+await worker(); // nacheinander, damit die Reihenfolge (erste Stationen zuerst) genau eingehalten wird
 console.log(`${done} neue Audiodateien erzeugt.`);
 if (stopReason) console.log(`::warning::Stimmen unvollständig: ${stopReason}`);
 writeManifest();

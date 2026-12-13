@@ -68,7 +68,7 @@ Jede Figur hat eine eigene Stimme. Die Sätze werden **einmalig** mit [ElevenLab
 
 **Einrichten (einmalig):**
 
-1. Bei ElevenLabs ein Konto anlegen. Der Gratis-Tarif hat 10.000 Credits im Monat, die App braucht einmalig etwa 11.200 (1 Credit pro Zeichen). Gratis ist also fast alles im ersten Monat fertig, der Rest kommt automatisch im nächsten Monat. Mit dem Starter-Tarif geht alles sofort.
+1. Bei ElevenLabs ein **kostenloses** Konto anlegen. Der Gratis-Tarif hat 10.000 Credits im Monat (1 Credit pro Zeichen), die App braucht insgesamt etwa 11.200. Die Stimmen werden in der Reihenfolge der Stationen erzeugt: Im ersten Monat bekommen alle Stationen echte Stimmen, nur ein paar Sätze (Trainer-Team, Quiz-Ausrufe) kommen im nächsten Monat dazu. Bis dahin liest dort die Gerätestimme. Bereits erzeugte Sätze kosten nie wieder etwas.
 2. In ElevenLabs unter **Developers → API Keys** einen Schlüssel erstellen. Am besten nur die Berechtigung „Text to Speech“ geben und ein Credit-Limit setzen.
 3. Den Schlüssel **nicht** in eine Datei oder einen Chat kopieren, sondern im Repository unter **Settings → Secrets and variables → Actions → New repository secret** speichern: Name `ELEVENLABS_API_KEY`, Wert = der Schlüssel.
 4. Unter **Actions → „Auf GitHub Pages veröffentlichen“ → Run workflow** starten. Der Workflow erzeugt die fehlenden Stimmen, speichert sie im Repository und veröffentlicht die App.
@@ -78,6 +78,10 @@ Danach passiert das automatisch: Änderst du einen Text, wird beim nächsten Ver
 **Stimme einer Figur ändern:** In `src/content/characters.json` bei der Figur `stimme.elevenlabs` auf eine andere Voice-ID setzen (in ElevenLabs bei der Stimme über „ID kopieren“). Natürlich klingende deutsche Stimmen findest du in der ElevenLabs *Voice Library*. `stimme.tonhoehe` und `stimme.tempo` gelten nur für die Gerätestimme.
 
 Wie viele Credits noch nötig sind, zeigt: `node scripts/generate-voices.mjs --dry-run`
+
+**Falls der Workflow meldet, dass ElevenLabs den Gratis-Tarif blockiert** („unusual activity“, kommt bei Servern manchmal vor): Die Stimmen einmal am eigenen Computer erzeugen. Dazu im Projektordner eine Datei `.env` anlegen mit der Zeile `ELEVENLABS_API_KEY=dein-schlüssel` (die Datei wird nie hochgeladen), dann `npm install` und `npm run stimmen` ausführen und den Ordner `public/audio` committen und pushen.
+
+Hinweis: Beim Gratis-Tarif verlangt ElevenLabs eine Namensnennung. Sie steht im Elternbereich der App.
 
 ## Veröffentlichen (GitHub Pages)
 
