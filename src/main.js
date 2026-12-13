@@ -14,9 +14,9 @@ const SCENE_MS = 4600; // Szenen dauern höchstens ca. 4,6 Sekunden
 // ---------- Fortschritt (nur lokal im Gerät) ----------
 function load() {
   try {
-    return { done: {}, name: '', autoRead: true, quizBest: 0, ...JSON.parse(localStorage.getItem(STORE) || '{}') };
+    return { done: {}, review: {}, name: '', autoRead: true, quizBest: 0, ...JSON.parse(localStorage.getItem(STORE) || '{}') };
   } catch {
-    return { done: {}, name: '', autoRead: true, quizBest: 0 };
+    return { done: {}, review: {}, name: '', autoRead: true, quizBest: 0 };
   }
 }
 let state = load();
@@ -76,8 +76,9 @@ function renderHome() {
     const done = list.filter((s) => state.done[s.id]).length;
     return `<section class="world world-${bereich.id}">
       <div class="world-head">
+        <span class="world-kicker">${esc(bereich.untertitel)}</span>
         <h2>${esc(bereich.titel)}</h2>
-        <span class="world-sub">${esc(bereich.untertitel)} · ${done}/${list.length} ⭐</span>
+        <span class="world-sub">${done}/${list.length} ⭐</span>
       </div>
       <ol class="path">
         ${list.map((s, i) => `<li class="stop ${i % 2 ? 'right' : 'left'} ${state.done[s.id] ? 'done' : ''}">
@@ -89,6 +90,7 @@ function renderHome() {
           <span class="stop-label">${esc(s.titel)}</span>
         </li>`).join('')}
       </ol>
+      <button class="big-btn review-btn" data-go="#/quiz/${bereich.id}">${state.review?.[bereich.id] ? '🏅' : '🔁'} Wiederholung</button>
     </section>`;
   };
   app.innerHTML = `
@@ -137,11 +139,12 @@ function renderStation(id) {
   if (!s) return go('#/');
   const idx = stations.indexOf(s);
   const next = stations[idx + 1];
-  let wrongTries = 0;
+  const steps = s.schritte || [];
 
   app.innerHTML = `${topbar({ title: `${s.nummer}. ${s.titel}` })}
     <main class="station">
-      <div class="rule-chip">${s.icon} ${esc(s.kindgerecht)}</div>
+      ${steps.length ? `<nav class="step-dots" aria-label="Lernschritte">${[s, ...steps].map((_, i) => `<button class="step-dot" data-step="${i}" aria-label="Schritt ${i + 1}">${i + 1}</button>`).join('')}</nav>` : ''}
+      <div class="rule-chip" id="chip">${s.icon} ${esc(s.kindgerecht)}</div>
       <div class="scene-box" id="scene"></div>
       <div id="talk"></div>
       <div class="actions" id="actions"></div>
@@ -150,6 +153,40 @@ function renderStation(id) {
   const sceneEl = app.querySelector('#scene');
   const talkEl = app.querySelector('#talk');
   const actEl = app.querySelector('#actions');
+  const chipEl = app.querySelector('#chip');
+
+  // Punkte oben: zeigen, bei welchem Lernschritt man ist. Antippen springt dorthin.
+  function mark(i) {
+    chipEl.textContent = `${s.icon} ${i ? steps[i - 1].titel : s.kindgerecht}`;
+    app.querySelectorAll('.step-dot').forEach((d, k) => {
+      d.classList.toggle('now', k === i);
+      d.classList.toggle('past', k < i);
+    });
+  }
+  app.querySelectorAll('.step-dot').forEach((d) => d.addEventListener('click', () => {
+    stop();
+    const i = +d.dataset.step;
+    if (i) stepLearn(i - 1);
+    else stepWrong();
+  }));
+
+  const answerButtons = (answers) => `<div class="answers">${answers.map((a, i) => `
+      <button class="answer" data-i="${i}">
+        <span class="answer-pic">${a.bild}</span>
+        <span class="answer-text">${esc(a.text)}</span>
+      </button>`).join('')}</div>`;
+  const nextButtons = (again, next) => {
+    actEl.innerHTML = `<button class="big-btn ghost" id="again">🔁 Nochmal</button><button class="big-btn go" id="next">Weiter ▶</button>`;
+    actEl.querySelector('#again').addEventListener('click', again);
+    actEl.querySelector('#next').addEventListener('click', next);
+  };
+  // Falsche Antwort: Der Trainer erklärt, warum sie nicht stimmt.
+  function wrongAnswer(btn, a) {
+    btn.classList.add('wrong');
+    btn.disabled = true;
+    const msg = a.warumFalsch || pick(rules.texte.falschAntwort);
+    setTalk(s.erzaehler, esc(msg), [msg]);
+  }
 
   function playScene(name, onDone) {
     clearTimers();
@@ -176,13 +213,12 @@ function renderStation(id) {
 
   // Schritt 1: Was passiert, wenn …?
   function stepWrong() {
+    mark(0);
     setTalk(s.erzaehler, `${esc(s.geschichte.falsch)}`, [s.geschichte.falsch]);
     actEl.innerHTML = '';
     playScene(s.szene.falsch, () => {
       setTalk(s.erzaehler, `${esc(s.geschichte.falsch)}<br><strong>${esc(s.geschichte.folge)}</strong>`, [s.geschichte.folge], false);
-      actEl.innerHTML = `<button class="big-btn ghost" id="again">🔁 Nochmal</button><button class="big-btn go" id="next">Weiter ▶</button>`;
-      actEl.querySelector('#again').addEventListener('click', stepWrong);
-      actEl.querySelector('#next').addEventListener('click', stepQuestion);
+      nextButtons(stepWrong, stepQuestion);
     });
   }
 
@@ -191,40 +227,58 @@ function renderStation(id) {
     clearTimers();
     const answers = shuffle(s.antworten);
     setTalk(s.erzaehler, esc(s.frage), [s.frage, ...answers.map((a) => a.text)]);
-    actEl.innerHTML = `<div class="answers">${answers.map((a, i) => `
-      <button class="answer" data-i="${i}">
-        <span class="answer-pic">${a.bild}</span>
-        <span class="answer-text">${esc(a.text)}</span>
-      </button>`).join('')}</div>`;
+    actEl.innerHTML = answerButtons(answers);
     actEl.querySelectorAll('.answer').forEach((btn) => btn.addEventListener('click', () => {
       const a = answers[+btn.dataset.i];
       if (a.richtig) {
         btn.classList.add('right');
         stepRight();
-      } else {
-        wrongTries++;
-        btn.classList.add('wrong');
-        btn.disabled = true;
-        const msg = pick(rules.texte.falschAntwort);
-        setTalk(s.erzaehler, esc(msg), [msg]);
-      }
+      } else wrongAnswer(btn, a);
     }));
   }
 
   // Schritt 3: Richtige Szene + Grund
   function stepRight() {
     playScene(s.szene.richtig, () => {
-      actEl.innerHTML = `<button class="big-btn ghost" id="again">🔁 Nochmal</button><button class="big-btn go" id="next">Weiter ▶</button>`;
-      actEl.querySelector('#again').addEventListener('click', stepRight);
-      actEl.querySelector('#next').addEventListener('click', stepReward);
+      nextButtons(stepRight, () => (steps.length ? stepLearn(0) : stepReward()));
     });
     setTalk(s.erzaehler, `${esc(s.geschichte.richtig)}<br><strong class="reason">💡 ${esc(s.grund.kind)}</strong>`, [s.geschichte.richtig, s.grund.kind]);
     actEl.innerHTML = '';
   }
 
-  // Schritt 4: Belohnung
+  // Weitere Lernschritte: Szene + Erklärung + Grund, danach eine Frage
+  function stepLearn(k) {
+    const st = steps[k];
+    mark(k + 1);
+    const join = st.mitmachen ? ` ${rules.texte.mitmachen}` : '';
+    setTalk(s.erzaehler, `${esc(st.text + join)}<br><strong class="reason">💡 ${esc(st.warum)}</strong>`, [st.text, ...(st.mitmachen ? [rules.texte.mitmachen] : []), st.warum]);
+    actEl.innerHTML = '';
+    playScene(st.szene, () => nextButtons(() => stepLearn(k), () => stepAsk(k)));
+  }
+
+  function stepAsk(k) {
+    clearTimers();
+    const st = steps[k];
+    const answers = shuffle(st.antworten);
+    setTalk(s.erzaehler, esc(st.frage), [st.frage, ...answers.map((a) => a.text)]);
+    actEl.innerHTML = answerButtons(answers);
+    actEl.querySelectorAll('.answer').forEach((btn) => btn.addEventListener('click', () => {
+      const a = answers[+btn.dataset.i];
+      if (!a.richtig) return wrongAnswer(btn, a);
+      btn.classList.add('right');
+      actEl.querySelectorAll('.answer').forEach((b) => (b.disabled = true));
+      const yes = pick(QUIZ_RIGHT);
+      setTalk(s.erzaehler, `<strong class="reason">${esc(yes)} ${esc(st.warum)}</strong>`, [yes, st.warum]);
+      actEl.insertAdjacentHTML('beforeend', `<button class="big-btn go" id="next">Weiter ▶</button>`);
+      actEl.querySelector('#next').addEventListener('click', () => (k + 1 < steps.length ? stepLearn(k + 1) : stepReward()));
+    }));
+  }
+
+  // Belohnung
   function stepReward() {
     clearTimers();
+    app.querySelectorAll('.step-dot').forEach((d) => { d.classList.remove('now'); d.classList.add('past'); });
+    chipEl.textContent = `${s.icon} ${s.kindgerecht}`;
     const first = !state.done[s.id];
     state.done[s.id] = true;
     save();
@@ -247,13 +301,28 @@ function renderStation(id) {
 const stripTags = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 
 // ---------- Quiz ----------
-function renderQuiz() {
-  const order = shuffle(stations);
+// Ohne Bereich: Großes Quiz über alle Stationen (danach Urkunde).
+// Mit Bereich: Wiederholung einer Kategorie, gemischt aus allen Lernschritten.
+function quizItems(list, withSteps) {
+  const items = [];
+  for (const s of list) {
+    items.push({ who: s.erzaehler, scene: s.szene.falsch, lead: s.geschichte.falsch, frage: s.frage, antworten: s.antworten, grund: s.grund.kind });
+    if (withSteps) for (const st of s.schritte || []) items.push({ who: s.erzaehler, scene: st.szene, lead: '', frage: st.frage, antworten: st.antworten, grund: st.warum });
+  }
+  return items;
+}
+
+function renderQuiz(bereichId) {
+  const bereich = rules.bereiche.find((b) => b.id === bereichId);
+  const order = shuffle(bereich ? quizItems(stations.filter((s) => s.bereich === bereich.id), true) : quizItems(stations, false));
+  const startText = bereich ? rules.texte.wiederholungStart : rules.texte.quizStart;
+  const endText = bereich ? rules.texte.wiederholungEnde : rules.texte.quizEnde;
   let i = 0;
   let points = 0;
   let firstTry = true;
-  app.innerHTML = `${topbar({ title: 'Großes Quiz' })}
+  app.innerHTML = `${topbar({ title: bereich ? 'Wiederholung' : 'Großes Quiz' })}
     <main class="station quiz">
+      ${bereich ? `<div class="rule-chip">🔁 ${esc(bereich.titel)}</div>` : ''}
       <div class="quiz-progress"><div class="bar" id="bar"></div></div>
       <div class="scene-box" id="scene"></div>
       <div id="talk"></div>
@@ -272,22 +341,21 @@ function renderQuiz() {
   }
 
   function intro() {
-    sceneEl.innerHTML = `<div class="reward"><div class="reward-sticker">🏆</div><p>${order.length} Fragen</p></div>`;
-    setTalk('lilly', esc(rules.texte.quizStart), [rules.texte.quizStart]);
+    sceneEl.innerHTML = `<div class="reward"><div class="reward-sticker">${bereich ? '🔁' : '🏆'}</div><p>${order.length} Fragen</p></div>`;
+    setTalk('lilly', esc(startText), [startText]);
     actEl.innerHTML = `<button class="big-btn go" id="start">Los geht's ▶</button>`;
     actEl.querySelector('#start').addEventListener('click', ask);
   }
 
   function ask() {
-    const s = order[i];
+    const it = order[i];
     firstTry = true;
     app.querySelector('#bar').style.width = `${(i / order.length) * 100}%`;
-    sceneEl.innerHTML = renderScene(s.szene.falsch);
+    sceneEl.innerHTML = renderScene(it.scene);
     sceneEl.querySelector('svg').classList.add('skip');
-    const who = s.erzaehler;
-    const q = `${s.geschichte.falsch} ${s.frage}`;
-    const answers = shuffle(s.antworten);
-    setTalk(who, esc(q), [s.geschichte.falsch, s.frage, ...answers.map((a) => a.text)]);
+    const who = it.who;
+    const answers = shuffle(it.antworten);
+    setTalk(who, esc(`${it.lead} ${it.frage}`.trim()), [...(it.lead ? [it.lead] : []), it.frage, ...answers.map((a) => a.text)]);
     actEl.innerHTML = `<div class="answers">${answers.map((a, k) => `
       <button class="answer" data-i="${k}"><span class="answer-pic">${a.bild}</span><span class="answer-text">${esc(a.text)}</span></button>`).join('')}</div>`;
     actEl.querySelectorAll('.answer').forEach((btn) => btn.addEventListener('click', () => {
@@ -297,7 +365,7 @@ function renderQuiz() {
         btn.classList.add('right');
         actEl.querySelectorAll('.answer').forEach((b) => (b.disabled = true));
         const yes = pick(QUIZ_RIGHT);
-        setTalk(who, `<strong>${esc(yes)} ${esc(s.grund.kind)}</strong>`, [yes, s.grund.kind]);
+        setTalk(who, `<strong>${esc(yes)} ${esc(it.grund)}</strong>`, [yes, it.grund]);
         actEl.insertAdjacentHTML('beforeend', `<button class="big-btn go" id="next">Weiter ▶</button>`);
         actEl.querySelector('#next').addEventListener('click', () => {
           i++;
@@ -308,7 +376,7 @@ function renderQuiz() {
         firstTry = false;
         btn.classList.add('wrong');
         btn.disabled = true;
-        const msg = pick(rules.texte.falschAntwort);
+        const msg = a.warumFalsch || pick(rules.texte.falschAntwort);
         setTalk(who, esc(msg), [msg]);
       }
     }));
@@ -316,11 +384,12 @@ function renderQuiz() {
 
   function finish() {
     app.querySelector('#bar').style.width = '100%';
-    state.quizBest = Math.max(state.quizBest || 0, points || 1);
+    if (bereich) state.review = { ...state.review, [bereich.id]: true };
+    else state.quizBest = Math.max(state.quizBest || 0, points || 1);
     save();
-    sceneEl.innerHTML = `<div class="reward"><div class="reward-sticker">🎉</div><p>${points} von ${order.length} beim ersten Versuch richtig!</p></div>`;
-    setTalk('mehrshad', esc(rules.texte.quizEnde), [rules.texte.quizEnde]);
-    actEl.innerHTML = `<button class="big-btn go" data-go="#/urkunde">📜 Urkunde</button>`;
+    sceneEl.innerHTML = `<div class="reward"><div class="reward-sticker">${bereich ? '🏅' : '🎉'}</div><p>${points} von ${order.length} beim ersten Versuch richtig!</p></div>`;
+    setTalk('mehrshad', esc(endText), [endText]);
+    actEl.innerHTML = bereich ? `<button class="big-btn go" data-go="#/">🗺️ Karte</button>` : `<button class="big-btn go" data-go="#/urkunde">📜 Urkunde</button>`;
     bindCommon(actEl);
   }
 
@@ -421,6 +490,8 @@ function renderParents() {
           <h3>Warum?</h3><p>${esc(s.grund.erwachsene)}</p>
           ${s.grund.pdfBeleg ? `<p class="beleg">Beleg im PDF: ${esc(s.grund.pdfBeleg)}</p>` : ''}
           <h3>So erklärt es die App</h3><p>${esc(s.grund.kind)}</p>
+          ${(s.schritte || []).map((st, k) => `<h3>Lernschritt ${k + 2}: ${esc(st.titel)} ${badge(st)}</h3>
+            <p>${esc(st.text)}</p><p>💡 ${esc(st.warum)}</p><p class="beleg">${esc(st.erwachsene)}</p>`).join('')}
         </details>`).join('')}
       </section>`).join('')}
       <section class="p-card">
@@ -438,7 +509,7 @@ function renderParents() {
   });
   app.querySelector('#reset').addEventListener('click', () => {
     if (confirm('Wirklich allen Fortschritt löschen?')) {
-      state = { done: {}, name: '', autoRead: state.autoRead, quizBest: 0 };
+      state = { done: {}, review: {}, name: '', autoRead: state.autoRead, quizBest: 0 };
       save();
       renderParents();
     }
@@ -454,7 +525,7 @@ function route() {
   const [page, arg] = h.split('/');
   switch (page) {
     case 'station': return renderStation(arg);
-    case 'quiz': return renderQuiz();
+    case 'quiz': return renderQuiz(arg);
     case 'urkunde': return renderCertificate();
     case 'sticker': return renderStickers();
     case 'team': return renderTeam();

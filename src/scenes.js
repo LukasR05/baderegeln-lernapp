@@ -2,6 +2,7 @@
 // Jede Szene: Hintergrund + Liste von Elementen mit Animationen.
 // Animationen: [name, {delay, dur, dx, dy, r, s}] – siehe style.css (Klassen .a-<name>).
 import { quappi, quappiLying, flossi, trainer, props, bubble } from './art.js';
+import { swimmer, bigHand } from './art-swim.js';
 
 const W = 400;
 const H = 260;
@@ -88,6 +89,29 @@ const backgrounds = {
       <g class="a-loop a-snowfall">${props.snow()}</g>`,
     front: () => '',
   },
+  // Nahaufnahme im Wasser (Seitenansicht): Man sieht den Körper über und unter der Oberfläche.
+  closeup: {
+    surface: 150,
+    back: () => `<defs>${sky('skyClose', '#8fd3ff', '#e3f7ff')}<linearGradient id="closeW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fdcf6"/><stop offset="1" stop-color="#3fa7dc"/></linearGradient></defs>
+      <rect width="${W}" height="${H}" fill="url(#skyClose)"/>
+      <path d="M0 128 q80 -30 180 -8 q100 -26 220 -6 v40 h-400z" fill="#8bd17c"/>
+      <g transform="translate(340 44) scale(.7)">${props.sun()}</g>
+      ${props.cloud().replace('<g', '<g transform="translate(90 44) scale(.7)"')}
+      <rect x="0" y="150" width="${W}" height="${H - 150}" fill="url(#closeW)"/>`,
+    front: () => `<rect x="0" y="150" width="${W}" height="${H - 150}" fill="#2f9fd8" opacity=".2"/>${waves(151, '#ffffff', 0)}`,
+  },
+  // An Land (Beckenrand), für Übungen zum Mitmachen
+  land: {
+    surface: 0,
+    back: () => `<defs>${sky('skyLand', '#8fd3ff', '#e3f7ff')}<pattern id="ltiles" width="20" height="20" patternUnits="userSpaceOnUse"><rect width="20" height="20" fill="#f2e8cf"/><path d="M0 0 h20 v20" stroke="#e0d2ae" stroke-width="2" fill="none"/></pattern></defs>
+      <rect width="${W}" height="${H}" fill="url(#skyLand)"/>
+      ${props.cloud().replace('<g', '<g transform="translate(320 40) scale(.7)"')}
+      <rect x="0" y="170" width="${W}" height="30" fill="#3fb6ea"/>
+      ${waves(176, '#ffffff', 0)}
+      <rect x="0" y="198" width="${W}" height="${H - 198}" fill="url(#ltiles)"/>
+      <rect x="0" y="194" width="${W}" height="8" rx="3" fill="#fff"/>`,
+    front: () => '',
+  },
 };
 
 // ---------- Element-Helfer ----------
@@ -96,6 +120,8 @@ const F = (x, y, o = {}, a = []) => ({ k: 'flossi', x, y, o, a });
 const T = (id, x, y, o = {}, a = []) => ({ k: 'trainer', id, x, y, o, a });
 const P = (name, x, y, a = [], o = {}) => ({ k: 'prop', name, x, y, o, a });
 const B = (text, x, y, a = [], o = {}) => ({ k: 'bubble', text, x, y, o, a });
+const S = (id, x, y, o = {}, a = []) => ({ k: 'swim', id, x, y, o, a }); // Schwimm-Figur von der Seite
+const HAND = (id, x, y, o = {}, a = []) => ({ k: 'hand', id, x, y, o, a }); // große Hand zum Mitmachen
 const G = (x, y, children, a = [], o = {}) => ({ k: 'group', x, y, children, o, a });
 
 // Animations-Kurzformen
@@ -363,6 +389,42 @@ export const scenes = {
       P('hearts', 330, 150, [appear(3.4)]),
     ],
   },
+  // S1.2 Rückenlage genau: Ohren im Wasser, Kinn zur Brust, kleine Bewegungen
+  'ruecken-detail': {
+    bg: 'closeup',
+    items: [
+      G(195, 146, [
+        S('lilly', 0, 0, { pose: 'back', mood: 'calm', s: 2.1 }),
+        P('ring', -112, -4, [appear(0.5), loop('pulse', 0.9), vanish(1.7)]),
+        P('ring', -88, -8, [appear(1.8), loop('pulse', 2.2), vanish(3)]),
+        P('ring', -4, 26, [appear(3.1), loop('pulse', 3.5)]),
+      ], [loop('bob', 0, 1.3)]),
+    ],
+  },
+  // S1.3 Auf sich aufmerksam machen
+  'aufmerksam': {
+    bg: 'lake',
+    items: [
+      G(275, 176, [Q(0, 0, { mood: 'calm', pose: 'up' })], [loop('bob', 0, 1)]),
+      B('Hallo! Hierher!', 204, 88, [appear(0.5)]),
+      T('lilly', 50, 150, { pose: 'point' }),
+      B('Ich sehe dich!', 92, 20, [appear(1.8)]),
+      G(-70, 0, [T('mehrshad', 0, 205, { pose: 'wave' }), P('board', 0, 205)], [move(232, 0, 2.6, 1.6)]),
+      P('hearts', 340, 140, [appear(4.2)]),
+    ],
+  },
+  // S1.4 Bauchlage bei unruhigem Wasser
+  'bauchlage': {
+    bg: 'closeup',
+    items: [
+      P('bigwave', 36, 156, [loop('bob', 0, 0.5)]),
+      P('bigwave', 362, 158, [loop('bob', 0.2, 0.5)]),
+      G(200, 150, [
+        S('lilly', 0, 0, { pose: 'belly', mood: 'calm', alt: 'bellyBreath', altDur: 3.2, s: 2.1 }),
+        P('airbubbles', -130, 26, [loop('altA', 0, 3.2)]),
+      ], [loop('rock', 0, 0.9)]),
+    ],
+  },
   // S2 Krampf
   'krampf-falsch': {
     bg: 'pool',
@@ -384,6 +446,60 @@ export const scenes = {
       T('lina', 60, 150, { pose: 'wave' }),
       P('blanket', 110, 140, [appear(3.4)]),
       B('Komm, aufwärmen!', 40, 30, [appear(3.6)]),
+    ],
+  },
+  // S2.2 Oberschenkel dehnen
+  'dehnen-oberschenkel': {
+    bg: 'closeup',
+    items: [
+      G(195, 146, [
+        S('mehrshad', 0, 0, { pose: 'back', mood: 'hurt', pose2: 'thigh', mood2: 'calm', at: 1.5, s: 2.1 }),
+        P('zigzag', 20, -16, [appear(0.2), loop('flash', 0.4, 0.4), vanish(1.5, 0.1)], { s: 1.3 }),
+        P('ring', 4, 42, [appear(1.9), loop('pulse', 2.3)], { s: 1.2 }),
+      ], [loop('bob', 0, 1.3)]),
+      P('check', 352, 216, [appear(3.6)]),
+    ],
+  },
+  // S2.3 Wade dehnen
+  'dehnen-wade': {
+    bg: 'closeup',
+    items: [
+      G(195, 146, [
+        S('mehrshad', 0, 0, { pose: 'back', mood: 'hurt', pose2: 'calf', mood2: 'calm', at: 1.5, s: 2.1 }),
+        P('zigzag', 80, 30, [appear(0.2), loop('flash', 0.4, 0.4), vanish(1.5, 0.1)], { s: 1.3 }),
+        P('ring', 42, -74, [appear(1.9), loop('pulse', 2.3)], { s: 1.2 }),
+        P('ring', 27, 0, [appear(2.9), loop('pulse', 3.3)]),
+      ], [loop('bob', 0, 1.3)]),
+      P('check', 352, 216, [appear(3.8)]),
+    ],
+  },
+  // S2.4 Finger: Faust machen, dann lang strecken
+  'dehnen-finger': {
+    bg: 'land',
+    items: [
+      T('mehrshad', 80, 236, { pose: 'wave', s: 1.3 }),
+      P('zoom', 270, 118),
+      HAND('mehrshad', 270, 112, { kind: 'fist', alt: 'open', altDur: 1.8, s: 1.25 }),
+    ],
+  },
+  // S2.5 Unterarm: Handflächen aneinander, dann zur Brust drehen
+  'dehnen-unterarm': {
+    bg: 'land',
+    items: [
+      T('mehrshad', 200, 398, { pose: 'pray', pose2: 'praydown', at: 2.2, s: 2.7 }),
+      P('turnarrow', 286, 142, [appear(1.6), vanish(3.2)]),
+      P('check', 345, 60, [appear(3.4)]),
+    ],
+  },
+  // S2.6 Danach: raus aus dem Wasser, aufwärmen, Pause
+  'krampf-danach': {
+    bg: 'pool',
+    items: [
+      T('lina', 38, 150, { pose: 'wave' }),
+      G(0, 0, [Q(250, 180, { mood: 'calm', mood2: 'happy', at: 2.2, flip: true })], [move(-60, 0, 0.3, 1), hop(-84, -46, 1.4, 0.8)]),
+      P('blanket', 118, 150, [appear(2.5)], { s: 0.8 }),
+      B('Pause für heute!', 78, 18, [appear(3)]),
+      P('hearts', 150, 100, [appear(3.8)]),
     ],
   },
   // S3 Strömung
@@ -487,6 +603,13 @@ function animWrap(content, anims) {
   return out;
 }
 
+// Zwei Zeichnungen derselben Figur: einmal wechseln (o.at) oder immer abwechselnd (o.alt)
+function swap(a, b, o) {
+  if (!b) return a;
+  if (o.alt) return animWrap(a, [loop('altA', 0, o.altDur || 2)]) + animWrap(b, [loop('altB', 0, o.altDur || 2)]);
+  return animWrap(a, [vanish(o.at, 0.25)]) + animWrap(b, [appear(o.at, 0.25)]);
+}
+
 function renderItem(it) {
   let inner = '';
   const o = it.o || {};
@@ -511,7 +634,18 @@ function renderItem(it) {
       break;
     }
     case 'trainer':
-      inner = `<g transform="scale(${o.s || 0.85})">${trainer(it.id, o)}</g>`;
+      inner = swap(trainer(it.id, o), o.pose2 ? trainer(it.id, { ...o, pose: o.pose2 }) : '', o);
+      inner = `<g transform="scale(${o.s || 0.85})">${inner}</g>`;
+      break;
+    case 'swim': {
+      const second = o.alt || o.pose2;
+      inner = swap(swimmer(it.id, o), second ? swimmer(it.id, { pose: second, mood: o.mood2 || o.mood }) : '', o);
+      inner = `<g transform="scale(${o.s || 1})">${inner}</g>`;
+      break;
+    }
+    case 'hand':
+      inner = swap(bigHand(it.id, o.kind), o.alt ? bigHand(it.id, o.alt) : '', o);
+      inner = `<g transform="scale(${o.s || 1})">${inner}</g>`;
       break;
     case 'prop': {
       const fn = props[it.name];
@@ -538,8 +672,8 @@ export function renderScene(name) {
   if (!sc) return `<svg viewBox="0 0 ${W} ${H}"><text x="20" y="40">Szene „${name}“ fehlt</text></svg>`;
   const bg = backgrounds[sc.bg];
   // Figuren im Wasser werden vom "front"-Layer überdeckt (Wasseroberfläche)
-  const TOP = new Set(['check', 'hearts', 'stars', 'question', 'bigstar', 'lightning', 'wind', 'heat', 'cloud', 'darkcloud', 'hotsun']);
-  const isTop = (it) => it.k === 'bubble' || it.k === 'flossi' || (it.k === 'prop' && TOP.has(it.name));
+  const TOP = new Set(['check', 'hearts', 'stars', 'question', 'bigstar', 'lightning', 'wind', 'heat', 'cloud', 'darkcloud', 'hotsun', 'zoom']);
+  const isTop = (it) => it.k === 'bubble' || it.k === 'flossi' || it.k === 'hand' || (it.k === 'prop' && TOP.has(it.name));
   const content = sc.items.filter((it) => !isTop(it)).map(renderItem).join('');
   const top = sc.items.filter(isTop).map(renderItem).join('');
   return `<svg class="scene-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid meet" role="img" aria-hidden="true">

@@ -13,6 +13,7 @@ const errors = [];
 const trainerIds = new Set(chars.trainer.map((t) => t.id));
 const seen = new Set();
 const ids = new Set();
+let steps = 0;
 
 for (const s of rules.stationen) {
   const where = `Station "${s.id}"`;
@@ -24,6 +25,22 @@ for (const s of rules.stationen) {
   if (!s.grund?.kind || !s.grund?.erwachsene) errors.push(`${where}: grund.kind / grund.erwachsene fehlt`);
   for (const k of ['falsch', 'richtig']) if (!scenes[s.szene?.[k]]) errors.push(`${where}: Szene "${s.szene?.[k]}" gibt es nicht in src/scenes.js`);
   if ((s.antworten || []).filter((a) => a.richtig).length !== 1) errors.push(`${where}: genau eine Antwort muss "richtig": true haben`);
+  for (const a of s.antworten || []) if (!a.bild || !a.text) errors.push(`${where}: Antwort ohne "bild" oder "text"`);
+  const stepIds = new Set();
+  for (const st of s.schritte || []) {
+    const w = `${where}, Lernschritt "${st.id}"`;
+    if (!st.id || stepIds.has(st.id)) errors.push(`${w}: id fehlt oder doppelt`);
+    stepIds.add(st.id);
+    steps++;
+    for (const f of ['titel', 'text', 'warum', 'erwachsene', 'frage']) if (!st[f]) errors.push(`${w}: "${f}" fehlt`);
+    if (!['pdf', 'abgeleitet'].includes(st.herkunft)) errors.push(`${w}: herkunft muss "pdf" oder "abgeleitet" sein`);
+    if (!scenes[st.szene]) errors.push(`${w}: Szene "${st.szene}" gibt es nicht in src/scenes.js`);
+    if ((st.antworten || []).filter((a) => a.richtig).length !== 1) errors.push(`${w}: genau eine Antwort muss "richtig": true haben`);
+    for (const a of st.antworten || []) {
+      if (!a.bild || !a.text) errors.push(`${w}: Antwort ohne "bild" oder "text"`);
+      if (!a.richtig && !a.warumFalsch) errors.push(`${w}: falsche Antwort "${a.text}" braucht "warumFalsch"`);
+    }
+  }
   for (const t of [s.erzaehler, s.helfer]) {
     if (!trainerIds.has(t)) errors.push(`${where}: Trainer "${t}" gibt es nicht in characters.json`);
     seen.add(t);
@@ -38,4 +55,4 @@ if (errors.length) {
   console.error('Fehler gefunden:\n- ' + errors.join('\n- '));
   process.exit(1);
 }
-console.log(`Alles in Ordnung: ${rules.stationen.length} Stationen, ${Object.keys(scenes).length} Szenen, ${trainerIds.size} Trainer.`);
+console.log(`Alles in Ordnung: ${rules.stationen.length} Stationen, ${steps} Lernschritte, ${Object.keys(scenes).length} Szenen, ${trainerIds.size} Trainer.`);

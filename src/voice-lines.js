@@ -55,6 +55,23 @@ export function collectLines(rules, characters) {
     add(s.helfer, s.kindgerecht);
     for (const l of characters.trainer.find((t) => t.id === s.helfer)?.lob || []) add(s.helfer, l);
   }
+  // Lernschritte und Erklärungen bei falschen Antworten (kommen nach den Grundtexten an die Reihe)
+  for (const s of rules.stationen) {
+    const who = s.erzaehler;
+    for (const a of s.antworten) add(who, a.warumFalsch);
+    for (const st of s.schritte || []) {
+      add(who, st.text);
+      if (st.mitmachen) add(who, rules.texte.mitmachen);
+      add(who, st.warum);
+      add(who, st.frage);
+      for (const a of st.antworten) {
+        add(who, a.text);
+        add(who, a.warumFalsch);
+      }
+    }
+  }
+  add('lilly', rules.texte.wiederholungStart);
+  add('mehrshad', rules.texte.wiederholungEnde);
   for (const t of characters.trainer) {
     add(t.id, t.vorstellung);
     for (const l of t.lob || []) add(t.id, l);

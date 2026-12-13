@@ -175,6 +175,10 @@ export const props = {
   depthline: () => `<path d="M0 0 h200" stroke="#ffd34d" stroke-width="3" stroke-dasharray="8 6"/>`,
   lifering: () => `<g><circle r="16" fill="none" stroke="#ff5a5f" stroke-width="9"/><circle r="16" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="12.5 12.5"/></g>`,
   question: () => `<text font-size="34" font-weight="900" fill="#ffd34d" stroke="#7a4a00" stroke-width="1.5" font-family="system-ui">?</text>`,
+  ring: () => `<circle r="17" fill="#ffd34d" fill-opacity=".18" stroke="#ff9f1c" stroke-width="3.5" stroke-dasharray="7 5"/>`,
+  airbubbles: () => `<g fill="#fff" fill-opacity=".55" stroke="#fff" stroke-width="1.5"><circle cx="0" cy="0" r="4"/><circle cx="-9" cy="-9" r="3"/><circle cx="4" cy="-14" r="2.4"/></g>`,
+  zoom: () => `<g><circle r="84" fill="#fff" stroke="#1f3a68" stroke-width="5"/><circle r="76" fill="#e3f6ff"/></g>`,
+  turnarrow: () => `<g fill="none" stroke="#ff9f1c" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 -30 a30 30 0 0 1 0 60"/><path d="M6 20 l-12 10 l12 10"/></g>`,
   zigzag: () => `<path d="M0 0 l6 -8 l6 8 l6 -8 l6 8" stroke="#ff3b3b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
 };
 

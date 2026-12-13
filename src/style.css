@@ -65,7 +65,15 @@ h1, h2, h3 { margin: 0; }
 .map { padding: 6px 16px 40px; }
 .world { border-radius: 32px; padding: 18px 12px 26px; margin: 18px 0; position: relative; overflow: hidden; }
 .world-baderegeln { background: linear-gradient(180deg, #5cc6f2, #2f9fd8); }
-.world-selbstrettung { background: linear-gradient(180deg, #3d8fbf, #1c5f8f); }
+.world-kraft { background: linear-gradient(180deg, #3d8fbf, #1c5f8f); }
+.world-stroemung { background: linear-gradient(180deg, #2f9e8f, #17695f); }
+.world-unfaelle { background: linear-gradient(180deg, #6f86c9, #3b4f96); }
+.world-kicker { display: block; font-size: 18px; font-weight: 900; letter-spacing: .08em; text-transform: uppercase; opacity: .9; }
+.review-btn { position: relative; display: block; margin: 16px auto 0; background: #fff; box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+.step-dots { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+.step-dot { width: 44px; height: 44px; border-radius: 50%; background: #fff; color: var(--navy); font-weight: 900; font-size: 20px; box-shadow: 0 3px 0 #b9d7ee; }
+.step-dot.past { background: #d9fbe6; box-shadow: 0 3px 0 var(--green); }
+.step-dot.now { background: var(--orange); color: #fff; box-shadow: 0 3px 0 #c76a10; transform: scale(1.12); }
 .world::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 20% 10%, rgba(255,255,255,.35) 0 8%, transparent 9%), radial-gradient(circle at 80% 40%, rgba(255,255,255,.2) 0 5%, transparent 6%), radial-gradient(circle at 30% 80%, rgba(255,255,255,.2) 0 4%, transparent 5%); pointer-events: none; }
 .world-head { text-align: center; color: #fff; position: relative; }
 .world-head h2 { font-size: clamp(30px, 6vw, 42px); font-weight: 900; text-shadow: 0 3px 0 rgba(0,0,0,.18); }
@@ -199,6 +207,10 @@ h1, h2, h3 { margin: 0; }
 .a-flash { animation-name: flash; animation-duration: .5s; }
 .a-drip { animation-name: drip; animation-duration: .6s; animation-timing-function: linear; }
 .a-leap { animation-name: leap; animation-duration: 1.2s; }
+.a-altA { animation-name: altA; animation-duration: 2s; animation-timing-function: linear; }
+.a-altB { animation-name: altB; animation-duration: 2s; animation-timing-function: linear; }
+.swim-scull { animation: scull .7s ease-in-out infinite alternate; }
+.swim-kick { animation: kick .9s ease-in-out infinite alternate; }
 .a-waves { animation: wavesX 2.4s linear infinite; }
 .a-flow { animation: flow 2.2s linear infinite; }
 .a-snowfall { animation: snowfall 6s linear infinite; }
@@ -209,6 +221,10 @@ h1, h2, h3 { margin: 0; }
 /* Überspringen: alle einmaligen Animationen sofort ans Ende */
 .scene-svg.skip .a-once { animation-delay: 0s !important; animation-duration: .01s !important; }
 
+@keyframes altA { 0%, 58% { opacity: 1; } 64%, 94% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes altB { 0%, 58% { opacity: 0; } 64%, 94% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes scull { from { transform: translateX(-2.5px); } to { transform: translateX(2.5px); } }
+@keyframes kick { from { transform: translateY(-1.5px); } to { transform: translateY(1.5px); } }
 @keyframes move { from { transform: translate(0, 0); } to { transform: translate(var(--dx, 0), var(--dy, 0)); } }
 @keyframes hop {
   0% { transform: translate(0, 0); }
