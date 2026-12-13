@@ -1,0 +1,85 @@
+{
+  "_hinweis": "Die Trainer sind gezeichnete Comicfiguren (keine Fotos). Aussehen: haar = Haarfarbe, frisur = kurz | zopf | lang, bart / brille = true/false. Namen und Sätze können frei geändert werden.",
+  "quappi": {
+    "name": "Quappi",
+    "beschreibung": "Die kleine Kaulquappe der Schwimmschule. Quappi ist neugierig und lernt die Baderegeln gerade, genau wie du.",
+    "farbe": "#7a5232"
+  },
+  "freund": {
+    "name": "Flossi",
+    "beschreibung": "Quappis Freund, ein kleiner Fisch.",
+    "farbe": "#ff9f43"
+  },
+  "trainer": [
+    {
+      "id": "mehrshad",
+      "name": "Mehrshad",
+      "vollerName": "Mehrshad Akbari",
+      "rolle": "Schwimmtrainer",
+      "hauptfigur": true,
+      "haut": "#e0ac7e",
+      "haar": "#1d1a1a",
+      "frisur": "kurz",
+      "bart": true,
+      "brille": false,
+      "vorstellung": "Hallo, ich bin Mehrshad! Ich bin Schwimmtrainer und Rettungsschwimmer. Zusammen mit Lilly zeige ich dir die Baderegeln.",
+      "lob": ["Super gemacht!", "Klasse, das hast du dir gut gemerkt!", "Wow, du bist ein echter Baderegel-Profi!"]
+    },
+    {
+      "id": "lilly",
+      "name": "Lilly",
+      "vollerName": "Lilly Grau",
+      "rolle": "Schwimmtrainerin",
+      "hauptfigur": true,
+      "haut": "#f1c7a5",
+      "haar": "#4a2c1d",
+      "frisur": "zopf",
+      "bart": false,
+      "brille": false,
+      "vorstellung": "Hallo, ich bin Lilly! Ich bin Schwimmtrainerin und Rettungsschwimmerin. Komm, wir helfen Quappi!",
+      "lob": ["Toll gemacht!", "Prima, genau so ist es richtig!", "Das war super! Quappi ist stolz auf dich."]
+    },
+    {
+      "id": "linus",
+      "name": "Linus",
+      "vollerName": "Linus Heierhoff",
+      "rolle": "Schwimmtrainer",
+      "hauptfigur": false,
+      "haut": "#f3cdb0",
+      "haar": "#8a4b2a",
+      "frisur": "kurz",
+      "bart": false,
+      "brille": false,
+      "vorstellung": "Ich bin Linus, Schwimmtrainer und Rettungsschwimmer. Wenn jemand Hilfe braucht, bin ich zur Stelle!",
+      "lob": ["Stark! Das hast du richtig gut gemacht!"]
+    },
+    {
+      "id": "lina",
+      "name": "Lina",
+      "vollerName": "Lina Peetz",
+      "rolle": "Schwimmtrainerin",
+      "hauptfigur": false,
+      "haut": "#f5d2b8",
+      "haar": "#d9b26a",
+      "frisur": "lang",
+      "bart": false,
+      "brille": false,
+      "vorstellung": "Ich bin Lina, Schwimmtrainerin und Rettungsschwimmerin. Ich passe gut auf euch auf!",
+      "lob": ["Spitze! Du bist richtig schlau!"]
+    },
+    {
+      "id": "laura",
+      "name": "Laura",
+      "vollerName": "Laura Wuttkowski",
+      "rolle": "Schwimmtrainerin",
+      "hauptfigur": false,
+      "haut": "#f5d2b8",
+      "haar": "#b8653a",
+      "frisur": "lang",
+      "bart": false,
+      "brille": true,
+      "vorstellung": "Ich bin Laura, Schwimmtrainerin und Rettungsschwimmerin. Schön, dass du da bist!",
+      "lob": ["Hurra! Das hast du toll gelöst!"]
+    }
+  ]
+}

@@ -1,2 +1,80 @@
-# baderegeln-lernapp
-Interaktive Lern-App für Kinder zum Erlernen der Baderegeln
+# Baderegeln mit Quappi 🐸💦
+
+Interaktive Lern-App für Kinder (ab ca. 5 Jahren), mit der sie die Baderegeln der **Schwimmschule Quappi** lernen und vor allem verstehen, **warum** es jede Regel gibt.
+
+- 10 Baderegeln + 6 Stationen „Selbstrettung“, jeweils mit animierter Szene, Frage und Begründung
+- Die Trainer Mehrshad und Lilly führen als Comicfiguren durch die App, Linus, Lina und Laura helfen in einzelnen Stationen
+- Alle Texte werden vorgelesen (Sprachausgabe des Geräts)
+- Großes Quiz, Sticker-Album und Urkunde zum Ausdrucken
+- Elternbereich (hinter einer Rechenaufgabe) mit allen Originaltexten und Begründungen
+- Keine Werbung, kein Login, keine Daten nach außen, funktioniert offline
+
+**Quelle der Inhalte:** ausschließlich [Baderegeln_Silber_Gold.pdf](https://schwimmschule-quappi.de/Baderegeln_Silber_Gold.pdf).
+
+## App benutzen
+
+Die App läuft unter **https://lukasr05.github.io/baderegeln-lernapp/** (sobald GitHub Pages aktiviert ist, siehe unten).
+
+Auf Tablet oder Handy zum Home-Bildschirm hinzufügen, dann sieht sie aus wie eine normale App und läuft auch ohne Internet:
+
+- **iPad / iPhone (Safari):** Teilen-Symbol → „Zum Home-Bildschirm“
+- **Android (Chrome):** Menü ⋮ → „App installieren“ bzw. „Zum Startbildschirm hinzufügen“
+
+Tipp: Damit das Vorlesen offline klappt, sollte auf dem Gerät eine deutsche Stimme installiert sein (iPad: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch).
+
+## Lokal starten
+
+Voraussetzung: [Node.js](https://nodejs.org) ab Version 20.
+
+```bash
+npm install
+npm start
+```
+
+Dann im Browser die angezeigte Adresse öffnen (z. B. http://localhost:5173). Über die „Network“-Adresse geht das auch vom Tablet im selben WLAN.
+
+## Texte ändern
+
+Alle Texte stehen in zwei Dateien, Programmieren ist dafür nicht nötig:
+
+| Datei | Inhalt |
+| --- | --- |
+| `src/content/rules.json` | Alle Stationen: Originaltext aus dem PDF, kindgerechte Fassung, Begründung, Geschichte, Frage, Antworten, Sticker |
+| `src/content/characters.json` | Quappi, Flossi und die Trainer: Namen, Vorstellung, Lob-Sätze und Aussehen (Haarfarbe, Frisur, Bart, Brille) |
+
+Wichtige Felder einer Station in `rules.json`:
+
+- `original`: wörtlicher Text aus dem PDF (wird im Elternbereich gezeigt)
+- `kindgerecht`: kurze Fassung für Kinder
+- `grund.kind`: der „…, weil …“-Satz, den der Trainer vorliest
+- `grund.herkunft`: `"pdf"`, wenn das PDF den Grund nennt, sonst `"abgeleitet"`
+- `geschichte.falsch` / `geschichte.folge` / `geschichte.richtig`: was in den Szenen passiert
+- `antworten`: 2–3 Antworten mit Emoji-Bild, genau eine mit `"richtig": true`
+- `erzaehler` / `helfer`: welche Trainer in der Station sprechen (`mehrshad`, `lilly`, `linus`, `lina`, `laura`)
+
+Nach einer Änderung prüfen:
+
+```bash
+npm run check
+```
+
+Auf GitHub kann man die Dateien auch direkt im Browser bearbeiten (Stift-Symbol). Nach dem Speichern auf `main` wird die App automatisch neu veröffentlicht.
+
+Die Animationen selbst stehen in `src/scenes.js` (Szenen) und `src/art.js` (gezeichnete Figuren).
+
+## Veröffentlichen (GitHub Pages)
+
+Einmalig einrichten: Im Repository **Settings → Pages → Build and deployment → Source: „GitHub Actions“** wählen.
+
+Danach wird die App bei jedem Push auf `main` automatisch gebaut und unter https://lukasr05.github.io/baderegeln-lernapp/ veröffentlicht (Workflow `.github/workflows/deploy.yml`).
+
+## Technik
+
+- [Vite](https://vite.dev) + reines JavaScript, kein Backend
+- Animationen: SVG + CSS
+- Offline/PWA: [vite-plugin-pwa](https://vite-pwa-org.netlify.app) (Service Worker)
+- Fortschritt: `localStorage` im Gerät
+- Vorlesen: Web Speech API
+- Icons neu erzeugen: `node scripts/make-icons.mjs` (braucht Playwright)
+
+Die Trainer sind eigene Comic-Zeichnungen, es werden keine Fotos verwendet.

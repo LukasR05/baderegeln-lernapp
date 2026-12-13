@@ -1,0 +1,18 @@
+{
+  "name": "baderegeln-lernapp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Interaktive Lern-App für Kinder zum Erlernen der Baderegeln (Schwimmschule Quappi)",
+  "scripts": {
+    "start": "vite --host",
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host",
+    "check": "node scripts/check-content.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.0.0",
+    "vite-plugin-pwa": "^2.0.0"
+  }
+}

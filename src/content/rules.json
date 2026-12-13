@@ -1,0 +1,505 @@
+{
+  "_hinweis": "Alle Texte der App stehen hier. 'original' ist der wörtliche Text aus dem PDF. 'grund.herkunft' ist 'pdf', wenn das PDF den Grund selbst nennt, sonst 'abgeleitet' (einfacher, sachlich richtiger Grund, den das PDF nicht ausdrücklich nennt). Szenen-Namen (szene.falsch / szene.richtig) verweisen auf Animationen in src/scenes.js.",
+  "quelle": {
+    "titel": "Baderegeln und Selbstrettung – Silber und Gold",
+    "herausgeber": "Schwimmschule Quappi",
+    "url": "https://schwimmschule-quappi.de/Baderegeln_Silber_Gold.pdf",
+    "hinweis": "Sicherheitshinweise fachlich geprüft anhand dlrg.de · Stand: August 2026"
+  },
+  "bereiche": [
+    {
+      "id": "baderegeln",
+      "titel": "Baderegeln",
+      "untertitel": "Die 10 Baderegeln",
+      "pdfSeite": 1
+    },
+    {
+      "id": "selbstrettung",
+      "titel": "Selbstrettung",
+      "untertitel": "So hilfst du dir selbst",
+      "pdfSeite": "2–4"
+    }
+  ],
+  "texte": {
+    "willkommen": "Hallo! Wir sind Mehrshad und Lilly von der Schwimmschule Quappi. Hilfst du Quappi, die Baderegeln zu lernen? Tippe auf eine Station!",
+    "frageStandard": "Was hätte Quappi besser machen sollen?",
+    "falschAntwort": ["Fast! Schau noch mal genau hin.", "Hmm, das ist nicht so gut. Probier noch eine andere Antwort!", "Gute Idee, aber es gibt eine bessere. Versuch es noch mal!"],
+    "quizStart": "Jetzt kommt das große Quiz! Weißt du noch alle Regeln?",
+    "quizEnde": "Geschafft! Du kennst die Baderegeln. Hier ist deine Urkunde!",
+    "urkundeText": "hat alle Baderegeln der Schwimmschule Quappi gelernt und verstanden, warum es sie gibt.",
+    "selbstrettungIntro": "Hier lernst du, wie du dir im Wasser selbst helfen kannst. Das sind Tipps für größere Schwimmer, mit Silber und Gold."
+  },
+  "stationen": [
+    {
+      "id": "abkuehlen",
+      "bereich": "baderegeln",
+      "nummer": 1,
+      "titel": "Abkühlen",
+      "icon": "🚿",
+      "original": "Kühle dich ab, bevor Du ins Wasser gehst.",
+      "kindgerecht": "Erst abkühlen, dann ins Wasser!",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "Wer aufgeheizt (z. B. nach Sonne oder Sport) plötzlich in kaltes Wasser springt, riskiert einen Kälteschock: Atmung und Kreislauf reagieren heftig, im schlimmsten Fall kommt es zu Atemnot oder Kreislaufproblemen. Abkühlen (Duschen, Arme und Bauch nass machen) gewöhnt den Körper langsam an die Kälte.",
+        "kind": "Erst abkühlen, weil dein warmer Körper sonst im kalten Wasser ganz doll erschrickt. Dann bekommst du schwer Luft."
+      },
+      "erzaehler": "lilly",
+      "helfer": "mehrshad",
+      "szene": { "falsch": "abkuehlen-falsch", "richtig": "abkuehlen-richtig" },
+      "geschichte": {
+        "falsch": "Quappi hat lange in der heißen Sonne gespielt. Jetzt springt Quappi sofort ins kalte Wasser.",
+        "folge": "Brrr! Quappis Körper erschrickt. Quappi zittert und bekommt kaum Luft.",
+        "richtig": "Quappi duscht sich zuerst ab und geht dann langsam ins Wasser. So fühlt es sich gut an!"
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "🚿", "text": "Erst duschen und abkühlen", "richtig": true },
+        { "bild": "☀️", "text": "Noch länger in der Sonne liegen", "richtig": false },
+        { "bild": "🏃", "text": "Ganz schnell hineinspringen", "richtig": false }
+      ],
+      "sticker": "🧊"
+    },
+    {
+      "id": "bauchtief",
+      "bereich": "baderegeln",
+      "nummer": 2,
+      "titel": "Nur bis zum Bauch",
+      "icon": "🧍",
+      "original": "Wenn du nicht schwimmen kannst, dann gehe nur bis zum Bauch ins Wasser.",
+      "kindgerecht": "Kannst du noch nicht schwimmen? Dann geh nur bis zum Bauch ins Wasser.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "Bis zum Bauch steht ein Kind noch sicher. Wird es tiefer, können Wellen, ein Ausrutscher oder ein plötzlich abfallender Boden das Kind umwerfen, und ohne Schwimmfähigkeit kommt es nicht mehr allein zurück.",
+        "kind": "Nur bis zum Bauch, weil du da noch sicher stehen kannst. Wird es tiefer, kann eine Welle dich umschubsen, und ohne Schwimmen kommst du nicht zurück."
+      },
+      "erzaehler": "mehrshad",
+      "helfer": "lilly",
+      "szene": { "falsch": "bauchtief-falsch", "richtig": "bauchtief-richtig" },
+      "geschichte": {
+        "falsch": "Quappi kann noch nicht schwimmen. Trotzdem geht Quappi immer weiter ins tiefe Wasser.",
+        "folge": "Oh! Das Wasser geht bis zum Kinn, und Quappi wackelt. Zum Glück ist Lilly sofort da und hilft.",
+        "richtig": "Quappi bleibt da, wo das Wasser nur bis zum Bauch geht, und planscht fröhlich."
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "🧍", "text": "Nur bis zum Bauch ins Wasser gehen", "richtig": true },
+        { "bild": "🌊", "text": "Ganz weit nach hinten laufen", "richtig": false },
+        { "bild": "🙈", "text": "Die Augen zumachen und weitergehen", "richtig": false }
+      ],
+      "sticker": "🦆"
+    },
+    {
+      "id": "springen",
+      "bereich": "baderegeln",
+      "nummer": 3,
+      "titel": "Springen",
+      "icon": "🤸",
+      "original": "Springe nur ins Wasser, wenn es tief genug und frei ist.",
+      "kindgerecht": "Spring nur, wenn das Wasser tief genug ist und niemand unter dir schwimmt.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "In zu flachem Wasser kann man mit Kopf, Armen oder Beinen auf den Boden prallen und sich schwer verletzen. Schwimmt jemand im Sprungbereich, kann man auf ihn springen und beide verletzen sich.",
+        "kind": "Erst schauen, weil du dir sonst am Boden wehtun kannst, wenn es zu flach ist. Und weil du sonst auf jemanden draufspringen kannst."
+      },
+      "erzaehler": "lilly",
+      "helfer": "mehrshad",
+      "szene": { "falsch": "springen-falsch", "richtig": "springen-richtig" },
+      "geschichte": {
+        "falsch": "Quappi springt einfach los, ohne zu schauen. Unten schwimmt gerade Flossi!",
+        "folge": "Bumm! Quappi und Flossi stoßen zusammen. Aua, das tut beiden weh.",
+        "richtig": "Quappi schaut zuerst: Ist es tief genug? Ist da niemand? Alles frei! Jetzt springt Quappi."
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "👀", "text": "Erst schauen: tief genug und frei?", "richtig": true },
+        { "bild": "💨", "text": "Mit viel Anlauf einfach springen", "richtig": false },
+        { "bild": "🙈", "text": "Mit geschlossenen Augen springen", "richtig": false }
+      ],
+      "sticker": "🐬"
+    },
+    {
+      "id": "schiffe",
+      "bereich": "baderegeln",
+      "nummer": 4,
+      "titel": "Schiffe und Boote",
+      "icon": "🚢",
+      "original": "Baden ist bei Schiffen und Boten untersagt.",
+      "kindgerecht": "In der Nähe von Schiffen und Booten wird nicht gebadet.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "Schiffe und Boote sehen Schwimmende im Wasser oft nicht und können nicht schnell bremsen oder ausweichen. Außerdem erzeugen sie Wellen und Sog, und Schiffsschrauben sind gefährlich.",
+        "kind": "Weg von Booten, weil der Kapitän dich im Wasser kaum sehen kann und ein Schiff nicht schnell bremsen kann. Und Schiffe machen große Wellen."
+      },
+      "erzaehler": "mehrshad",
+      "helfer": "linus",
+      "szene": { "falsch": "schiffe-falsch", "richtig": "schiffe-richtig" },
+      "geschichte": {
+        "falsch": "Quappi schwimmt ganz nah an ein großes Schiff heran.",
+        "folge": "Tuuut! Der Kapitän kann Quappi kaum sehen. Die großen Wellen schaukeln Quappi wild hin und her.",
+        "richtig": "Quappi badet im Badebereich, weit weg von den Schiffen. Linus passt auf, und Quappi winkt dem Schiff von weitem zu."
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "🏖️", "text": "Weit weg von Schiffen baden", "richtig": true },
+        { "bild": "🚤", "text": "Neben dem Boot herschwimmen", "richtig": false },
+        { "bild": "👋", "text": "Zum Schiff hinschwimmen und winken", "richtig": false }
+      ],
+      "sticker": "⚓"
+    },
+    {
+      "id": "hilferufen",
+      "bereich": "baderegeln",
+      "nummer": 5,
+      "titel": "Hilfe rufen",
+      "icon": "📣",
+      "original": "Rufe nur um Hilfe, wenn du auch Hilfe benötigst. Helfe anderen, wenn sie Hilfe brauchen.",
+      "kindgerecht": "Ruf nur „Hilfe!“, wenn du wirklich Hilfe brauchst. Und hilf anderen, wenn sie Hilfe brauchen.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "Wer im Spaß um Hilfe ruft, lässt Rettungsschwimmer umsonst losrennen und sorgt dafür, dass echte Hilferufe nicht mehr ernst genommen oder übersehen werden. Kinder helfen anderen am sichersten, indem sie laut einen Erwachsenen oder Rettungsschwimmer holen, statt selbst hinterherzuschwimmen.",
+        "kind": "Nur echt rufen, weil die Retter sonst umsonst losrennen. Und dann glaubt dir vielleicht keiner, wenn du wirklich Hilfe brauchst. Wenn ein anderes Kind Hilfe braucht, hilfst du am besten, wenn du ganz laut einen Erwachsenen holst."
+      },
+      "erzaehler": "lilly",
+      "helfer": "linus",
+      "szene": { "falsch": "hilferufen-falsch", "richtig": "hilferufen-richtig" },
+      "geschichte": {
+        "falsch": "Quappi ruft zum Spaß ganz laut: „Hilfe! Hilfe!“",
+        "folge": "Linus rennt sofort los, um zu helfen. Aber es war nur Spaß. Jetzt muss Linus wieder zurück, und vielleicht braucht gerade ein anderes Kind seine Hilfe.",
+        "richtig": "Flossi hat einen Krampf und braucht wirklich Hilfe. Quappi ruft laut nach Linus, und Linus hilft Flossi sofort."
+      },
+      "frage": "Was ist richtig?",
+      "antworten": [
+        { "bild": "📣", "text": "Nur rufen, wenn wirklich jemand Hilfe braucht", "richtig": true },
+        { "bild": "😜", "text": "Zum Spaß „Hilfe!“ rufen", "richtig": false },
+        { "bild": "🤫", "text": "Ganz leise sein, wenn jemand Hilfe braucht", "richtig": false }
+      ],
+      "sticker": "🛟"
+    },
+    {
+      "id": "kraft",
+      "bereich": "baderegeln",
+      "nummer": 6,
+      "titel": "Kraft einteilen",
+      "icon": "💪",
+      "original": "Überschätze deine Kraft und dein Können nicht.",
+      "kindgerecht": "Schwimm nur so weit, wie deine Kraft sicher reicht, auch für den Rückweg.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "Schwimmen ist anstrengender, als man denkt, besonders in kaltem oder offenem Wasser. Wer zu weit hinausschwimmt, hat für den Rückweg oft keine Kraft mehr. Entfernungen auf dem Wasser werden zudem leicht unterschätzt.",
+        "kind": "Nicht zu weit, weil du im Wasser schneller müde wirst, als du denkst. Und den ganzen Weg zurück musst du ja auch noch schwimmen."
+      },
+      "erzaehler": "mehrshad",
+      "helfer": "lilly",
+      "szene": { "falsch": "kraft-falsch", "richtig": "kraft-richtig" },
+      "geschichte": {
+        "falsch": "Quappi will zur weit entfernten Boje schwimmen. „Das schaffe ich locker!“",
+        "folge": "Puh! Auf dem Rückweg ist Quappi ganz müde. Zum Glück paddelt Mehrshad mit dem Rettungsbrett heran.",
+        "richtig": "Quappi schwimmt nur ein kleines Stück am Ufer entlang und ruht sich aus, bevor die Kraft weg ist."
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "🏊", "text": "Nur so weit schwimmen, wie ich sicher zurückkomme", "richtig": true },
+        { "bild": "🎯", "text": "Bis zur ganz weit entfernten Boje schwimmen", "richtig": false },
+        { "bild": "🏁", "text": "Wettschwimmen, bis man nicht mehr kann", "richtig": false }
+      ],
+      "sticker": "⭐"
+    },
+    {
+      "id": "sauberkeit",
+      "bereich": "baderegeln",
+      "nummer": 7,
+      "titel": "Sauberes Wasser",
+      "icon": "🗑️",
+      "original": "Halte das Wasser und seine Umgebung sauber, Abfälle wirf in den Mülleimer.",
+      "kindgerecht": "Halte das Wasser sauber. Müll gehört in den Mülleimer!",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "Abfälle verschmutzen das Wasser, können Tiere verletzen oder von ihnen gefressen werden, und Scherben oder Dosen können Badende verletzen. In schmutzigem Wasser können sich außerdem Keime vermehren.",
+        "kind": "Müll in den Eimer, weil Fische und Enten sonst krank werden. Und weil du dir an Scherben und Dosen im Wasser wehtun kannst."
+      },
+      "erzaehler": "lilly",
+      "helfer": "laura",
+      "szene": { "falsch": "sauberkeit-falsch", "richtig": "sauberkeit-richtig" },
+      "geschichte": {
+        "falsch": "Quappi isst Chips und wirft die leere Tüte und die Dose einfach ins Wasser.",
+        "folge": "Bäh! Das Wasser wird schmutzig, und Flossi der Fisch ist ganz traurig.",
+        "richtig": "Quappi wirft den Müll in den Mülleimer. Laura freut sich, und Flossi hüpft vor Freude aus dem sauberen Wasser."
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "🗑️", "text": "Den Müll in den Mülleimer werfen", "richtig": true },
+        { "bild": "🏝️", "text": "Den Müll im Sand verstecken", "richtig": false },
+        { "bild": "💧", "text": "Den Müll ins Wasser werfen", "richtig": false }
+      ],
+      "sticker": "🐟"
+    },
+    {
+      "id": "gewitter",
+      "bereich": "baderegeln",
+      "nummer": 8,
+      "titel": "Gewitter",
+      "icon": "⛈️",
+      "original": "Bei Gewitter ist Baden lebensgefährlich. Verlasse das Wasser sofort.",
+      "kindgerecht": "Donner und Blitz? Sofort raus aus dem Wasser!",
+      "grund": {
+        "herkunft": "pdf",
+        "pdfBeleg": "„Bei Gewitter ist Baden lebensgefährlich.“",
+        "erwachsene": "Laut PDF ist Baden bei Gewitter lebensgefährlich. Hintergrund: Ein Blitz kann ins Wasser oder in seine Nähe einschlagen, und Wasser leitet den Strom weiter. Ein Kopf, der aus der Wasserfläche ragt, ist zudem der höchste Punkt weit und breit.",
+        "kind": "Sofort raus, weil ein Blitz ins Wasser einschlagen kann. Das Wasser leitet den Strom ganz weit. Das ist lebensgefährlich!"
+      },
+      "erzaehler": "mehrshad",
+      "helfer": "lina",
+      "szene": { "falsch": "gewitter-falsch", "richtig": "gewitter-richtig" },
+      "geschichte": {
+        "falsch": "Dunkle Wolken kommen, und es donnert. Quappi schwimmt trotzdem einfach weiter.",
+        "folge": "Zack! Ein Blitz schlägt ins Wasser ein. Quappi erschrickt sehr. Das ist gefährlich!",
+        "richtig": "Beim ersten Donner schwimmt Quappi sofort ans Ufer und läuft mit Lina ins Haus."
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "🏠", "text": "Sofort raus aus dem Wasser und ins Haus", "richtig": true },
+        { "bild": "🏊", "text": "Einfach weiterschwimmen", "richtig": false },
+        { "bild": "🤿", "text": "Unter Wasser tauchen", "richtig": false }
+      ],
+      "sticker": "🌈"
+    },
+    {
+      "id": "magen",
+      "bereich": "baderegeln",
+      "nummer": 9,
+      "titel": "Essen und Baden",
+      "icon": "🍌",
+      "original": "Gehe niemals mit vollem oder ganz leerem Magen baden.",
+      "kindgerecht": "Nicht mit ganz vollem und nicht mit ganz leerem Bauch baden gehen.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "Mit sehr vollem Magen arbeitet der Körper an der Verdauung; man fühlt sich träge, und Anstrengung kann zu Übelkeit führen. Mit ganz leerem Magen fehlt Energie, man wird schneller schlapp, frierend oder schwindelig.",
+        "kind": "Nicht zu voll, weil dein Bauch sonst mit Verdauen beschäftigt ist und dir schlecht werden kann. Und nicht ganz leer, weil du sonst keine Kraft zum Schwimmen hast."
+      },
+      "erzaehler": "lilly",
+      "helfer": "mehrshad",
+      "szene": { "falsch": "magen-falsch", "richtig": "magen-richtig" },
+      "geschichte": {
+        "falsch": "Quappi isst einen riesigen Burger mit Pommes und springt gleich danach ins Wasser.",
+        "folge": "Oh weh! Quappi hat Bauchweh, wird ganz grün im Gesicht und ist ganz schlapp.",
+        "richtig": "Quappi isst eine Banane, wartet ein bisschen und hat dann viel Kraft zum Schwimmen."
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "🍌", "text": "Eine Kleinigkeit essen und kurz warten", "richtig": true },
+        { "bild": "🍔", "text": "Ganz viel essen und sofort ins Wasser", "richtig": false },
+        { "bild": "🚫", "text": "Den ganzen Tag gar nichts essen", "richtig": false }
+      ],
+      "sticker": "🍉"
+    },
+    {
+      "id": "luftmatratze",
+      "bereich": "baderegeln",
+      "nummer": 10,
+      "titel": "Luftmatratze",
+      "icon": "🛏️",
+      "original": "Luftmatratze, Autoschlauch und Gummitiere bieten dir keine Sicherheit!",
+      "kindgerecht": "Luftmatratze, Schwimmreifen und Gummitiere sind Spielzeug. Sie retten dich nicht!",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "erwachsene": "Aufblasbares Wasserspielzeug kann vom Wind schnell weit hinausgetrieben werden, Luft verlieren oder umkippen. Wer herunterrutscht, ist plötzlich ohne Halt im tiefen Wasser. Es ist kein Rettungsmittel und keine Schwimmhilfe.",
+        "kind": "Nur Spielzeug, weil der Wind die Luftmatratze ganz schnell weit wegtreiben kann. Sie kann Luft verlieren, und du kannst herunterrutschen."
+      },
+      "erzaehler": "mehrshad",
+      "helfer": "laura",
+      "szene": { "falsch": "luftmatratze-falsch", "richtig": "luftmatratze-richtig" },
+      "geschichte": {
+        "falsch": "Quappi liegt auf der Luftmatratze und paddelt weit hinaus. Dann kommt Wind.",
+        "folge": "Huiii! Der Wind treibt Quappi weit weg, und die Luftmatratze verliert Luft. Zum Glück kommt Laura schnell mit dem Rettungsbrett.",
+        "richtig": "Quappi spielt mit der Luftmatratze nur dort, wo Quappi stehen kann, und Laura schaut zu."
+      },
+      "frage": "Was hätte Quappi besser machen sollen?",
+      "antworten": [
+        { "bild": "🧍", "text": "Nur da spielen, wo ich stehen kann", "richtig": true },
+        { "bild": "🌬️", "text": "Mit der Luftmatratze weit hinauspaddeln", "richtig": false },
+        { "bild": "😴", "text": "Auf der Luftmatratze einschlafen", "richtig": false }
+      ],
+      "sticker": "🦩"
+    },
+    {
+      "id": "erschoepfung",
+      "bereich": "selbstrettung",
+      "nummer": 1,
+      "titel": "Müde im Wasser",
+      "icon": "😮‍💨",
+      "original": "1. Erschöpfung: Wenn deine Kräfte im Wasser nachlassen, wechsle in eine ruhige Rücken- oder Bauchlage. So verbrauchst du weniger Energie und kannst dich erholen.\nRückenlage: Lege dich flach und möglichst locker auf den Rücken. Der Kopf liegt bis zu den Ohren im Wasser; ziehe das Kinn leicht zur Brust. Halte mit kleinen Bewegungen von Händen und Beinen das Gleichgewicht. Bleibe ruhig, erhole dich und mache andere auf dich aufmerksam, wenn es möglich ist.\nBauchlage: Lege dich entspannt auf den Bauch und das Gesicht ins Wasser. Atme langsam ins Wasser aus. Hebe nur zum Einatmen kurz den Mund über die Oberfläche. Nutze diese Lage besonders bei unruhigem Wasser, wenn die Rückenlage schwerfällt.",
+      "kindgerecht": "Bist du müde im Wasser? Leg dich ruhig auf den Rücken und ruh dich aus.",
+      "grund": {
+        "herkunft": "pdf",
+        "pdfBeleg": "„So verbrauchst du weniger Energie und kannst dich erholen.“",
+        "erwachsene": "Laut PDF verbraucht man in ruhiger Rücken- oder Bauchlage weniger Energie und kann sich erholen.",
+        "kind": "Auf den Rücken legen, weil du so ganz wenig Kraft brauchst und dich ausruhen kannst. Wildes Strampeln macht dich nur noch müder."
+      },
+      "erzaehler": "lilly",
+      "helfer": "mehrshad",
+      "szene": { "falsch": "erschoepfung-falsch", "richtig": "erschoepfung-richtig" },
+      "geschichte": {
+        "falsch": "Quappi ist müde, strampelt aber wild weiter.",
+        "folge": "Puh, puh! Quappi wird immer müder und schafft es kaum noch.",
+        "richtig": "Quappi legt sich ruhig auf den Rücken, die Ohren im Wasser, und ruht sich aus. Dann winkt Quappi Lilly zu."
+      },
+      "frage": "Quappi ist müde. Was soll Quappi tun?",
+      "antworten": [
+        { "bild": "🛌", "text": "Ruhig auf den Rücken legen und ausruhen", "richtig": true },
+        { "bild": "💦", "text": "Ganz schnell weiterstrampeln", "richtig": false },
+        { "bild": "🤸", "text": "Wild herumzappeln", "richtig": false }
+      ],
+      "sticker": "🥈"
+    },
+    {
+      "id": "krampf",
+      "bereich": "selbstrettung",
+      "nummer": 2,
+      "titel": "Krampf",
+      "icon": "🦵",
+      "original": "2. Muskelkrampf: Bleibe ruhig. Wenn du das Ufer nicht sicher erreichst, dehne den betroffenen Muskel im Wasser, bis der Krampf nachlässt.\nOberschenkel: Auf den Rücken legen. Unterschenkel am Fußgelenk fassen. Ferse vorsichtig zum Gesäß ziehen.\nWade: Auf den Rücken legen. Fußspitze zum Körper ziehen. Das Bein mit der freien Hand oberhalb des Knies strecken.\nFinger: Finger wiederholt zur Faust schließen. Die Finger anschließend zügig und deutlich strecken.\nUnterarm: Handflächen aneinanderlegen. Hände drehen, bis die Fingerspitzen zur Brust zeigen.\nDanach: Verlasse das Wasser. Wärme und lockere den Muskel an Land. Schwimme an diesem Tag nicht weiter.",
+      "kindgerecht": "Krampf im Bein? Ruhig bleiben, auf den Rücken legen und den Muskel dehnen.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "pdfBeleg": "„… dehne den betroffenen Muskel im Wasser, bis der Krampf nachlässt.“",
+        "erwachsene": "Laut PDF lässt der Krampf durch Dehnen des betroffenen Muskels nach. Abgeleitet: Panik und hektisches Strampeln kosten Kraft und verstärken den Krampf eher; deshalb zuerst ruhig bleiben.",
+        "kind": "Ruhig dehnen, weil der Krampf dann weggeht. Wildes Strampeln tut nur noch mehr weh und macht dich müde. Danach geht's raus zum Aufwärmen."
+      },
+      "erzaehler": "mehrshad",
+      "helfer": "lina",
+      "szene": { "falsch": "krampf-falsch", "richtig": "krampf-richtig" },
+      "geschichte": {
+        "falsch": "Autsch! Quappi bekommt im Wasser einen Krampf in der Wade und strampelt ganz wild.",
+        "folge": "Der Krampf wird gar nicht besser, und Quappi wird ganz müde.",
+        "richtig": "Quappi bleibt ruhig, legt sich auf den Rücken und zieht die Fußspitze zum Körper. Der Krampf geht weg! Danach wärmt sich Quappi bei Lina an Land auf."
+      },
+      "frage": "Quappi hat einen Krampf. Was soll Quappi tun?",
+      "antworten": [
+        { "bild": "🧘", "text": "Ruhig bleiben und den Muskel dehnen", "richtig": true },
+        { "bild": "💦", "text": "Ganz wild strampeln", "richtig": false },
+        { "bild": "🏊", "text": "Einfach weiter bis ans Ende schwimmen", "richtig": false }
+      ],
+      "sticker": "🦵"
+    },
+    {
+      "id": "stroemung",
+      "bereich": "selbstrettung",
+      "nummer": 3,
+      "titel": "Strömung",
+      "icon": "🏞️",
+      "original": "3.1 Strömungen: Unterschätze fließendes Wasser nie. An Brückenpfeilern, Felsen, Büschen, Bäumen und anderen Hindernissen können gefährliche Wirbel entstehen. Halte deshalb Abstand.\nWenn dich eine Strömung erfasst: Schwimme nicht gegen die Strömung an. Lass dich mit der Strömung treiben und bewege dich dabei schräg zum nächstgelegenen Ufer. Wähle den kürzesten sicheren Weg ans Ufer und meide Hindernisse. Wenn du erschöpft bist, lege dich auf den Rücken. Treibe mit Füßen und Blick nach vorn und korrigiere die Richtung vorsichtig mit den Armen.\nMerksatz: Mit der Strömung schräg zum Ufer, niemals kraftvoll dagegen.",
+      "kindgerecht": "Im Fluss zieht dich das Wasser mit? Nicht dagegen kämpfen! Mit dem Wasser schräg zum Ufer schwimmen.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "pdfBeleg": "Merksatz: „Mit der Strömung schräg zum Ufer, niemals kraftvoll dagegen.“",
+        "erwachsene": "Das PDF nennt die Regel als Merksatz. Abgeleitet: Eine Strömung ist meist stärker als ein Schwimmer. Wer dagegen anschwimmt, kommt kaum voran und erschöpft sich; wer mittreibt und schräg zum Ufer schwimmt, nutzt die Kraft des Wassers.",
+        "kind": "Mit dem Wasser schräg zum Ufer, weil das Wasser im Fluss stärker ist als du. Wenn du dagegen kämpfst, wirst du nur müde und kommst nicht vorwärts."
+      },
+      "erzaehler": "lilly",
+      "helfer": "linus",
+      "szene": { "falsch": "stroemung-falsch", "richtig": "stroemung-richtig" },
+      "geschichte": {
+        "falsch": "Im Fluss zieht das Wasser Quappi mit. Quappi schwimmt mit aller Kraft dagegen an.",
+        "folge": "Quappi strampelt und strampelt, kommt aber kein bisschen vorwärts und wird ganz müde.",
+        "richtig": "Quappi lässt sich mittreiben und schwimmt dabei schräg zum Ufer. Linus wartet dort schon. Geschafft!"
+      },
+      "frage": "Die Strömung zieht Quappi mit. Was ist richtig?",
+      "antworten": [
+        { "bild": "↘️", "text": "Mit dem Wasser schräg zum Ufer schwimmen", "richtig": true },
+        { "bild": "⬆️", "text": "Mit aller Kraft dagegen schwimmen", "richtig": false },
+        { "bild": "🪨", "text": "Zu den Felsen und Brückenpfeilern schwimmen", "richtig": false }
+      ],
+      "sticker": "🥇"
+    },
+    {
+      "id": "wirbel",
+      "bereich": "selbstrettung",
+      "nummer": 4,
+      "titel": "Wirbel",
+      "icon": "🌀",
+      "original": "3.2 Wirbel und Strudel\nOberflächenwirbel: Wo Strömungen zusammentreffen, können sich Wirbel bilden, etwa am Zusammenfluss zweier Flüsse, an Flusskrümmungen, Uferbuchten, Buhnen oder Bauwerken. Reicht ein Wirbel nicht bis zum Grund, zieht er dich nicht nach unten. Bleibe ruhig und lass dich treiben, bis seine Wirkung nachlässt.\nGründiger Wirbel: Ein gründiger Wirbel reicht bis zum Gewässerboden und zieht Wasser in seiner Mitte nach unten, ähnlich wie beim Ablaufen einer Badewanne. Wirst du hineingezogen, liegt die größte Rettungschance darin, am Grund seitlich aus dem Wirbel wegzutauchen.",
+      "kindgerecht": "Dreht dich ein Wirbel? Ruhig bleiben und treiben lassen, bis er dich loslässt.",
+      "grund": {
+        "herkunft": "pdf",
+        "pdfBeleg": "„Reicht ein Wirbel nicht bis zum Grund, zieht er dich nicht nach unten. Bleibe ruhig und lass dich treiben, bis seine Wirkung nachlässt.“",
+        "erwachsene": "Laut PDF zieht ein Oberflächenwirbel, der nicht bis zum Grund reicht, nicht nach unten; ruhig treiben lassen, bis die Wirkung nachlässt. Bei einem gründigen Wirbel liegt die größte Rettungschance darin, am Grund seitlich wegzutauchen.",
+        "kind": "Ruhig bleiben, weil so ein kleiner Wirbel dich nicht nach unten zieht. Er lässt dich bald von selbst wieder los. Am besten hältst du aber Abstand von Brückenpfeilern und Felsen, dort entstehen Wirbel."
+      },
+      "erzaehler": "mehrshad",
+      "helfer": "laura",
+      "szene": { "falsch": "wirbel-falsch", "richtig": "wirbel-richtig" },
+      "geschichte": {
+        "falsch": "Quappi ist in einen Wirbel geraten und kämpft ganz wild dagegen an.",
+        "folge": "Quappi dreht sich im Kreis und wird vom Kämpfen ganz erschöpft.",
+        "richtig": "Quappi bleibt ruhig und lässt sich treiben. Schon bald lässt der Wirbel Quappi los, und Laura winkt vom Ufer."
+      },
+      "frage": "Quappi ist in einem Wirbel. Was soll Quappi tun?",
+      "antworten": [
+        { "bild": "😌", "text": "Ruhig bleiben und treiben lassen", "richtig": true },
+        { "bild": "😱", "text": "Ganz wild dagegen kämpfen", "richtig": false },
+        { "bild": "🔄", "text": "Mitten in den Wirbel hineinschwimmen", "richtig": false }
+      ],
+      "sticker": "🌀"
+    },
+    {
+      "id": "boot",
+      "bereich": "selbstrettung",
+      "nummer": 5,
+      "titel": "Boot umgekippt",
+      "icon": "🛶",
+      "original": "4. Nach einer Bootskenterung: Bleibe beim Boot und halte dich daran fest, solange es nicht untergeht. Der Weg zum Ufer ist oft weiter, als er aussieht. Bewahre Ruhe, rufe oder winke nach Hilfe. Zählt alle Personen und prüft, ob jemand unter das Boot geraten ist. Haltet euch nach Möglichkeit gegenseitig fest. Richtet das Boot nur auf, wenn dabei niemand gefährdet wird.\nIm Boot immer Rettungsweste tragen.",
+      "kindgerecht": "Boot umgekippt? Halt dich am Boot fest und winke nach Hilfe. Im Boot trägst du immer eine Rettungsweste.",
+      "grund": {
+        "herkunft": "pdf",
+        "pdfBeleg": "„Der Weg zum Ufer ist oft weiter, als er aussieht.“",
+        "erwachsene": "Laut PDF ist der Weg zum Ufer oft weiter, als er aussieht. Abgeleitet: Ein gekentertes Boot schwimmt meist weiter, gibt Halt und ist für Retter viel besser zu sehen als ein einzelner Kopf im Wasser.",
+        "kind": "Am Boot festhalten, weil das Ufer viel weiter weg ist, als es aussieht. Das Boot hält dich, und die Retter sehen dich viel besser."
+      },
+      "erzaehler": "lilly",
+      "helfer": "linus",
+      "szene": { "falsch": "boot-falsch", "richtig": "boot-richtig" },
+      "geschichte": {
+        "falsch": "Quappis Boot ist umgekippt. Quappi denkt: „Das Ufer ist ja gleich da!“ und schwimmt allein los.",
+        "folge": "Das Ufer ist viel weiter weg, als es aussah. Quappi wird müde. Gut, dass Quappi eine Rettungsweste trägt!",
+        "richtig": "Quappi hält sich am Boot fest und winkt. Linus sieht Quappi sofort und kommt mit dem Rettungsboot."
+      },
+      "frage": "Das Boot ist umgekippt. Was soll Quappi tun?",
+      "antworten": [
+        { "bild": "🛶", "text": "Am Boot festhalten und winken", "richtig": true },
+        { "bild": "🏊", "text": "Allein zum Ufer schwimmen", "richtig": false },
+        { "bild": "🤿", "text": "Unter das Boot tauchen", "richtig": false }
+      ],
+      "sticker": "🦺"
+    },
+    {
+      "id": "eis",
+      "bereich": "selbstrettung",
+      "nummer": 6,
+      "titel": "Eis",
+      "icon": "🧊",
+      "original": "5. Eisunfälle\nBevor du das Eis betrittst: Betritt Eisflächen nur, wenn sie offiziell freigegeben sind. Gehe nie allein aufs Eis. Dunkle Stellen, Schnee, Pflanzen am Ufer sowie Zu- und Abflüsse können auf dünnes Eis hinweisen. Wenn es knackt oder knistert, lege dich sofort flach hin und krieche auf demselben Weg zum Ufer zurück.\nRichtwert: 15 cm stehend · 20 cm fließend\nWenn du eingebrochen bist: Bleibe so ruhig wie möglich, rufe laut um Hilfe und breite die Arme aus. Bewege dich vorwärts oder rückwärts zum Ufer. Wenn möglich, drücke dich mit den Füßen an der gegenüberliegenden Eiskante ab. Brich sehr dünnes Eis vor dir vorsichtig ab. Sobald das Eis trägt, schiebe oder rolle dich flach darauf und krieche zum Ufer. Suche danach sofort einen warmen Ort auf, ziehe nasse Kleidung aus und wärme dich langsam. Wähle bei Unterkühlung oder im Notfall 112.\nKälte macht Bewegungen schnell schwer.",
+      "kindgerecht": "Nur aufs Eis, wenn es erlaubt ist, und nie allein. Knackt es? Sofort flach hinlegen und zurück zum Ufer krabbeln.",
+      "grund": {
+        "herkunft": "abgeleitet",
+        "pdfBeleg": "„Wenn es knackt oder knistert, lege dich sofort flach hin und krieche auf demselben Weg zum Ufer zurück.“",
+        "erwachsene": "Abgeleitet: Liegend verteilt sich das Körpergewicht auf eine größere Fläche, sodass das Eis weniger belastet wird. Der Hinweg hat bereits getragen, darum ist derselbe Weg zurück der sicherste. Das PDF ergänzt: Kälte macht Bewegungen schnell schwer.",
+        "kind": "Flach hinlegen, weil du dann nicht so fest auf eine Stelle drückst und das Eis dich besser trägt. Und auf demselben Weg zurück, weil das Eis dort ja schon gehalten hat."
+      },
+      "erzaehler": "mehrshad",
+      "helfer": "lina",
+      "szene": { "falsch": "eis-falsch", "richtig": "eis-richtig" },
+      "geschichte": {
+        "falsch": "Quappi geht allein auf das Eis, obwohl es nicht freigegeben ist. Plötzlich macht es: Knack!",
+        "folge": "Oh nein, es knackt und knistert! Quappi bleibt stehen und hüpft vor Schreck. Das Eis bekommt noch mehr Risse.",
+        "richtig": "Als es knackt, legt sich Quappi sofort flach hin und krabbelt auf demselben Weg zurück zum Ufer. Lina wartet dort mit einer warmen Decke."
+      },
+      "frage": "Es knackt im Eis! Was soll Quappi tun?",
+      "antworten": [
+        { "bild": "🐢", "text": "Flach hinlegen und zurück zum Ufer krabbeln", "richtig": true },
+        { "bild": "🦘", "text": "Hüpfen und schnell weiterrennen", "richtig": false },
+        { "bild": "🧍", "text": "Stehen bleiben und abwarten", "richtig": false }
+      ],
+      "sticker": "⛸️"
+    }
+  ]
+}
