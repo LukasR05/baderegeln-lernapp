@@ -8,6 +8,7 @@ export default defineConfig({
   plugins: [
     VitePWA({
       registerType: 'autoUpdate',
+      injectRegister: false, // Registrierung in src/main.js (mit automatischem Neuladen bei Updates)
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
         name: 'Baderegeln mit Quappi',
@@ -30,6 +31,9 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,json,mp3}'],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         navigateFallback: 'index.html',
+        clientsClaim: true,
+        skipWaiting: true,
+        cleanupOutdatedCaches: true,
       },
     }),
   ],
