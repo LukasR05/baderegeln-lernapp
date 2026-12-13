@@ -1,22 +1,64 @@
-// Vorlesen mit der Web Speech API (läuft lokal im Gerät, keine Daten nach außen).
+// Vorlesen: zuerst vorab erzeugte Audiodateien (natürliche Stimme pro Figur),
+// sonst die Sprachausgabe des Geräts (Web Speech API) als Rückfall.
+// Alles läuft lokal, es werden keine Daten nach außen geschickt.
+import characters from './content/characters.json';
+import { audioKey, cleanText, voiceOf } from './voice-lines.js';
+
 const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
-let voice = null;
+const BASE = import.meta.env.BASE_URL || './';
+let deviceVoice = null;
 let enabled = true;
+let available = new Set(); // vorhandene Audiodateien
+let queue = [];
+let token = 0;
+
+// Ein einziges Audio-Element, damit iPad/iPhone nach dem ersten Tippen weiter abspielen dürfen
+const audio = typeof Audio !== 'undefined' ? new Audio() : null;
+if (audio) audio.preload = 'auto';
+
+// Liste der vorhandenen Audiodateien laden
+const ready = fetch(`${BASE}audio/manifest.json`)
+  .then((r) => (r.ok ? r.json() : { files: [] }))
+  .then((m) => { available = new Set(m.files || []); })
+  .catch(() => {});
 
 function pickVoice() {
   if (!synth) return;
-  const voices = synth.getVoices();
-  const de = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('de'));
-  // Bevorzugt lokale (offline) Stimmen
-  voice = de.find((v) => v.localService && /de-DE/i.test(v.lang)) || de.find((v) => v.localService) || de[0] || null;
+  const de = synth.getVoices().filter((v) => v.lang && v.lang.toLowerCase().startsWith('de'));
+  deviceVoice = de.find((v) => v.localService && /de-DE/i.test(v.lang)) || de.find((v) => v.localService) || de[0] || null;
 }
 if (synth) {
   pickVoice();
   synth.addEventListener?.('voiceschanged', pickVoice);
 }
 
+// Beim ersten Tippen Audio "freischalten" (nötig auf iOS)
+if (typeof window !== 'undefined' && audio) {
+  const unlock = () => {
+    if (busy) return; // läuft schon etwas, dann ist Audio bereits freigeschaltet
+    audio.src = silentWav();
+    audio.play().catch(() => {});
+    window.removeEventListener('pointerdown', unlock);
+  };
+  window.addEventListener('pointerdown', unlock);
+}
+
+// Winzige stille WAV-Datei (zum Freischalten)
+function silentWav() {
+  const n = 800;
+  const buf = new ArrayBuffer(44 + n);
+  const d = new DataView(buf);
+  const w = (o, str) => [...str].forEach((c, i) => d.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); d.setUint32(4, 36 + n, true); w(8, 'WAVE'); w(12, 'fmt ');
+  d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+  d.setUint32(24, 8000, true); d.setUint32(28, 8000, true); d.setUint16(32, 1, true); d.setUint16(34, 8, true);
+  w(36, 'data'); d.setUint32(40, n, true);
+  for (let i = 0; i < n; i++) d.setUint8(44 + i, 128);
+  return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+}
+
 export function speechAvailable() {
-  return !!synth;
+  return !!synth || available.size > 0;
 }
 
 export function setSpeechEnabled(on) {
@@ -25,33 +67,72 @@ export function setSpeechEnabled(on) {
 }
 
 export function stop() {
+  token++;
+  queue = [];
+  if (audio) {
+    audio.onended = null;
+    audio.onerror = null;
+    audio.pause();
+  }
   if (synth) synth.cancel();
 }
 
 // Liest einen oder mehrere Texte nacheinander vor.
-export function speak(texts, { interrupt = true, onEnd } = {}) {
-  if (!synth || !enabled) {
+// who = Sprecher: Trainer-ID ('mehrshad', 'lilly', …) oder 'quappi'
+export function speak(texts, { who = 'lilly', interrupt = true, onEnd } = {}) {
+  if (!enabled) {
     onEnd?.();
     return;
   }
-  if (interrupt) synth.cancel();
-  const list = (Array.isArray(texts) ? texts : [texts]).filter(Boolean);
-  list.forEach((t, i) => {
-    const u = new SpeechSynthesisUtterance(clean(t));
-    u.lang = 'de-DE';
-    if (voice) u.voice = voice;
-    u.rate = 0.92;
-    u.pitch = 1.08;
-    if (i === list.length - 1 && onEnd) u.onend = onEnd;
-    synth.speak(u);
+  if (interrupt) stop();
+  const list = (Array.isArray(texts) ? texts : [texts]).map(cleanText).filter(Boolean);
+  queue.push(...list.map((text) => ({ text, who })));
+  if (onEnd) queue.push({ onEnd });
+  const my = token;
+  ready.then(() => {
+    if (my === token && !busy) next(my);
   });
 }
 
-// Emojis und Sonderzeichen nicht vorlesen
-function clean(t) {
-  return String(t)
-    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '')
-    .replace(/[„“]/g, '"')
-    .replace(/…/g, '.')
-    .trim();
+let busy = false;
+function next(my) {
+  if (my !== token) return;
+  const item = queue.shift();
+  if (!item) {
+    busy = false;
+    return;
+  }
+  busy = true;
+  if (item.onEnd) {
+    item.onEnd();
+    return next(my);
+  }
+  const done = () => {
+    busy = false;
+    if (my === token) next(my);
+  };
+  const v = voiceOf(characters, item.who);
+  let key = audioKey(characters, item.who, item.text);
+  if (!available.has(key) && v.ersatz) key = audioKey(characters, item.who, item.text, v.ersatz);
+  if (audio && available.has(key)) {
+    audio.onended = done;
+    audio.onerror = () => deviceSpeak(item, done);
+    audio.src = `${BASE}audio/${key}.mp3`;
+    audio.play().catch(() => deviceSpeak(item, done));
+  } else {
+    deviceSpeak(item, done);
+  }
+}
+
+function deviceSpeak(item, done) {
+  if (!synth) return done();
+  const v = voiceOf(characters, item.who);
+  const u = new SpeechSynthesisUtterance(item.text.replace(/[„“]/g, '"').replace(/…/g, '.'));
+  u.lang = 'de-DE';
+  if (deviceVoice) u.voice = deviceVoice;
+  u.rate = v.tempo || 0.92;
+  u.pitch = v.tonhoehe || 1.05;
+  u.onend = done;
+  u.onerror = done;
+  synth.speak(u);
 }

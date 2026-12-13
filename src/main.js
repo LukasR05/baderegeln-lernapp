@@ -4,6 +4,7 @@ import characters from './content/characters.json';
 import { renderScene } from './scenes.js';
 import { trainerPortrait, quappiPortrait, trainerById, props, trainer as trainerSvg, quappi as quappiSvg } from './art.js';
 import { speak, stop, setSpeechEnabled, speechAvailable } from './speech.js';
+import { QUIZ_RIGHT, CERT_HELLO } from './voice-lines.js';
 
 const app = document.getElementById('app');
 const STORE = 'baderegeln-lernapp.v1';
@@ -109,7 +110,7 @@ function renderHome() {
       </footer>
     </main>`;
   bindCommon();
-  app.querySelector('#say').addEventListener('click', () => speak(intro));
+  app.querySelector('#say').addEventListener('click', () => speak(intro, { who: 'lilly' }));
 }
 
 // ---------- Trainer-Team ----------
@@ -118,13 +119,13 @@ function renderTeam() {
     <main class="team">
       ${characters.trainer.map((t) => `<div class="team-card ${t.hauptfigur ? 'main' : ''}">
         <svg viewBox="-60 -135 120 140" class="team-fig">${trainerFigure(t.id)}</svg>
-        <div><h2>${esc(t.name)}</h2><p>${esc(t.vorstellung)}</p><button class="icon-btn say-t" data-text="${esc(t.vorstellung)}">🔊</button></div>
+        <div><h2>${esc(t.name)}</h2><p>${esc(t.vorstellung)}</p><button class="icon-btn say-t" data-who="${t.id}" data-text="${esc(t.vorstellung)}">🔊</button></div>
       </div>`).join('')}
       <div class="team-card"><svg viewBox="-60 -55 110 90" class="team-fig">${quappiFigure()}</svg>
-        <div><h2>${esc(characters.quappi.name)}</h2><p>${esc(characters.quappi.beschreibung)}</p><button class="icon-btn say-t" data-text="${esc(characters.quappi.beschreibung)}">🔊</button></div></div>
+        <div><h2>${esc(characters.quappi.name)}</h2><p>${esc(characters.quappi.beschreibung)}</p><button class="icon-btn say-t" data-who="quappi" data-text="${esc(characters.quappi.beschreibung)}">🔊</button></div></div>
     </main>`;
   bindCommon();
-  app.querySelectorAll('.say-t').forEach((b) => b.addEventListener('click', () => speak(b.dataset.text)));
+  app.querySelectorAll('.say-t').forEach((b) => b.addEventListener('click', () => speak(b.dataset.text, { who: b.dataset.who })));
 }
 const trainerFigure = (id) => `<g class="a-loop a-bob" style="animation-duration:1.4s">${trainerSvg(id, { pose: 'wave' })}</g>`;
 const quappiFigure = () => `<g class="a-loop a-bounce" style="animation-duration:1s">${quappiSvg({ mood: 'happy' })}</g>`;
@@ -165,11 +166,11 @@ function renderStation(id) {
     later(finish, SCENE_MS);
   }
 
-  function setTalk(who, text, speakTexts) {
+  function setTalk(who, text, speakTexts, interrupt = true) {
     talkEl.innerHTML = talk(who, text);
-    const say = () => speak(speakTexts || stripTags(text));
+    const say = (auto) => speak(speakTexts || stripTags(text), { who, interrupt: auto === true ? interrupt : true });
     talkEl.querySelector('#say').addEventListener('click', say);
-    if (state.autoRead !== false) say();
+    if (state.autoRead !== false) say(true);
   }
 
   // Schritt 1: Was passiert, wenn …?
@@ -177,7 +178,7 @@ function renderStation(id) {
     setTalk(s.erzaehler, `${esc(s.geschichte.falsch)}`, [s.geschichte.falsch]);
     actEl.innerHTML = '';
     playScene(s.szene.falsch, () => {
-      setTalk(s.erzaehler, `${esc(s.geschichte.falsch)}<br><strong>${esc(s.geschichte.folge)}</strong>`, [s.geschichte.folge]);
+      setTalk(s.erzaehler, `${esc(s.geschichte.falsch)}<br><strong>${esc(s.geschichte.folge)}</strong>`, [s.geschichte.folge], false);
       actEl.innerHTML = `<button class="big-btn ghost" id="again">🔁 Nochmal</button><button class="big-btn go" id="next">Weiter ▶</button>`;
       actEl.querySelector('#again').addEventListener('click', stepWrong);
       actEl.querySelector('#next').addEventListener('click', stepQuestion);
@@ -261,11 +262,10 @@ function renderQuiz() {
   const sceneEl = app.querySelector('#scene');
   const talkEl = app.querySelector('#talk');
   const actEl = app.querySelector('#actions');
-  const guide = ['mehrshad', 'lilly'];
 
   function setTalk(who, html, texts) {
     talkEl.innerHTML = talk(who, html);
-    const say = () => speak(texts);
+    const say = () => speak(texts, { who });
     talkEl.querySelector('#say').addEventListener('click', say);
     if (state.autoRead !== false) say();
   }
@@ -283,10 +283,10 @@ function renderQuiz() {
     app.querySelector('#bar').style.width = `${(i / order.length) * 100}%`;
     sceneEl.innerHTML = renderScene(s.szene.falsch);
     sceneEl.querySelector('svg').classList.add('skip');
-    const who = guide[i % 2];
+    const who = s.erzaehler;
     const q = `${s.geschichte.falsch} ${s.frage}`;
     const answers = shuffle(s.antworten);
-    setTalk(who, esc(q), [q, ...answers.map((a) => a.text)]);
+    setTalk(who, esc(q), [s.geschichte.falsch, s.frage, ...answers.map((a) => a.text)]);
     actEl.innerHTML = `<div class="answers">${answers.map((a, k) => `
       <button class="answer" data-i="${k}"><span class="answer-pic">${a.bild}</span><span class="answer-text">${esc(a.text)}</span></button>`).join('')}</div>`;
     actEl.querySelectorAll('.answer').forEach((btn) => btn.addEventListener('click', () => {
@@ -295,8 +295,8 @@ function renderQuiz() {
         if (firstTry) points++;
         btn.classList.add('right');
         actEl.querySelectorAll('.answer').forEach((b) => (b.disabled = true));
-        const txt = `${pick(['Richtig!', 'Genau!', 'Super!'])} ${s.grund.kind}`;
-        setTalk(who, `<strong>${esc(txt)}</strong>`, [txt]);
+        const yes = pick(QUIZ_RIGHT);
+        setTalk(who, `<strong>${esc(yes)} ${esc(s.grund.kind)}</strong>`, [yes, s.grund.kind]);
         actEl.insertAdjacentHTML('beforeend', `<button class="big-btn go" id="next">Weiter ▶</button>`);
         actEl.querySelector('#next').addEventListener('click', () => {
           i++;
@@ -357,8 +357,7 @@ function renderCertificate() {
     app.querySelector('#certName').textContent = input.value || '________________';
   });
   app.querySelector('#print').addEventListener('click', () => window.print());
-  const msg = `Herzlichen Glückwunsch! ${rules.texte.urkundeText}`;
-  if (state.autoRead !== false) speak(msg);
+  if (state.autoRead !== false) speak([CERT_HELLO, rules.texte.urkundeText], { who: 'lilly' });
 }
 
 // ---------- Sticker-Album ----------
@@ -427,6 +426,7 @@ function renderParents() {
         <h2>Datenschutz</h2>
         <p>Keine Werbung, kein Login. Der Fortschritt wird nur auf diesem Gerät gespeichert (localStorage). Das Vorlesen nutzt die Sprachausgabe des Geräts. Die App lädt keine Inhalte aus dem Internet nach und funktioniert offline.</p>
         <p>Die Trainer sind gezeichnete Comicfiguren, keine Fotos.</p>
+        <p>Stimmen erzeugt mit ElevenLabs (elevenlabs.io). Wo noch keine Audiodatei da ist, liest die Gerätestimme vor.</p>
       </section>
     </main>`;
   bindCommon();
