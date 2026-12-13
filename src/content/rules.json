@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Alle Texte der App stehen hier. 'original' ist der wörtliche Text aus dem PDF. 'grund.herkunft' ist 'pdf', wenn das PDF den Grund selbst nennt, sonst 'abgeleitet' (einfacher, sachlich richtiger Grund, den das PDF nicht ausdrücklich nennt). Szenen-Namen (szene.falsch / szene.richtig) verweisen auf Animationen in src/scenes.js.",
+  "_hinweis": "Alle Texte der App stehen hier. 'original' ist der wörtliche Text aus dem PDF. 'grund.herkunft' ist 'pdf', wenn das PDF den Grund selbst nennt, sonst 'abgeleitet' (einfacher, sachlich richtiger Grund, den das PDF nicht ausdrücklich nennt). Szenen-Namen (szene.falsch / szene.richtig) verweisen auf Animationen in src/scenes.js. 'schritte' sind weitere kleine Lernschritte einer Station: je eine Szene, ein Erklärtext ('text'), der Grund ('warum', mit 'herkunft' wie oben) und eine Frage. 'warumFalsch' erklärt, warum eine falsche Antwort nicht stimmt.",
   "quelle": {
     "titel": "Baderegeln und Selbstrettung – Silber und Gold",
     "herausgeber": "Schwimmschule Quappi",
@@ -14,20 +14,39 @@
       "pdfSeite": 1
     },
     {
-      "id": "selbstrettung",
-      "titel": "Selbstrettung",
-      "untertitel": "So hilfst du dir selbst",
-      "pdfSeite": "2–4"
+      "id": "kraft",
+      "titel": "Kraft sparen und Krämpfe lösen",
+      "untertitel": "Selbstrettung",
+      "pdfSeite": 2
+    },
+    {
+      "id": "stroemung",
+      "titel": "Strömung und Wirbel",
+      "untertitel": "Selbstrettung",
+      "pdfSeite": 3
+    },
+    {
+      "id": "unfaelle",
+      "titel": "Boots- und Eisunfälle",
+      "untertitel": "Selbstrettung",
+      "pdfSeite": 4
     }
   ],
   "texte": {
     "willkommen": "Hallo! Wir sind Mehrshad und Lilly von der Schwimmschule Quappi. Hilfst du Quappi, die Baderegeln zu lernen? Tippe auf eine Station!",
     "frageStandard": "Was hätte Quappi besser machen sollen?",
-    "falschAntwort": ["Fast! Schau noch mal genau hin.", "Hmm, das ist nicht so gut. Probier noch eine andere Antwort!", "Gute Idee, aber es gibt eine bessere. Versuch es noch mal!"],
+    "falschAntwort": [
+      "Fast! Schau noch mal genau hin.",
+      "Hmm, das ist nicht so gut. Probier noch eine andere Antwort!",
+      "Gute Idee, aber es gibt eine bessere. Versuch es noch mal!"
+    ],
     "quizStart": "Jetzt kommt das große Quiz! Weißt du noch alle Regeln?",
     "quizEnde": "Geschafft! Du kennst die Baderegeln. Hier ist deine Urkunde!",
     "urkundeText": "hat alle Baderegeln der Schwimmschule Quappi gelernt und verstanden, warum es sie gibt.",
-    "selbstrettungIntro": "Hier lernst du, wie du dir im Wasser selbst helfen kannst. Das sind Tipps für größere Schwimmer, mit Silber und Gold."
+    "selbstrettungIntro": "Hier lernst du, wie du dir im Wasser selbst helfen kannst.",
+    "wiederholungStart": "Jetzt mischen wir alles. Weißt du es noch?",
+    "wiederholungEnde": "Super! Du hast alles verstanden und weißt auch, warum.",
+    "mitmachen": "Mach gleich mit!"
   },
   "stationen": [
     {
@@ -45,7 +64,10 @@
       },
       "erzaehler": "lilly",
       "helfer": "mehrshad",
-      "szene": { "falsch": "abkuehlen-falsch", "richtig": "abkuehlen-richtig" },
+      "szene": {
+        "falsch": "abkuehlen-falsch",
+        "richtig": "abkuehlen-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi hat lange in der heißen Sonne gespielt. Jetzt springt Quappi sofort ins kalte Wasser.",
         "folge": "Brrr! Quappis Körper erschrickt. Quappi zittert und bekommt kaum Luft.",
@@ -53,9 +75,21 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "🚿", "text": "Erst duschen und abkühlen", "richtig": true },
-        { "bild": "☀️", "text": "Noch länger in der Sonne liegen", "richtig": false },
-        { "bild": "🏃", "text": "Ganz schnell hineinspringen", "richtig": false }
+        {
+          "bild": "🚿",
+          "text": "Erst duschen und abkühlen",
+          "richtig": true
+        },
+        {
+          "bild": "☀️",
+          "text": "Noch länger in der Sonne liegen",
+          "richtig": false
+        },
+        {
+          "bild": "🏃",
+          "text": "Ganz schnell hineinspringen",
+          "richtig": false
+        }
       ],
       "sticker": "🧊"
     },
@@ -74,7 +108,10 @@
       },
       "erzaehler": "mehrshad",
       "helfer": "lilly",
-      "szene": { "falsch": "bauchtief-falsch", "richtig": "bauchtief-richtig" },
+      "szene": {
+        "falsch": "bauchtief-falsch",
+        "richtig": "bauchtief-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi kann noch nicht schwimmen. Trotzdem geht Quappi immer weiter ins tiefe Wasser.",
         "folge": "Oh! Das Wasser geht bis zum Kinn, und Quappi wackelt. Zum Glück ist Lilly sofort da und hilft.",
@@ -82,9 +119,21 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "🧍", "text": "Nur bis zum Bauch ins Wasser gehen", "richtig": true },
-        { "bild": "🌊", "text": "Ganz weit nach hinten laufen", "richtig": false },
-        { "bild": "🙈", "text": "Die Augen zumachen und weitergehen", "richtig": false }
+        {
+          "bild": "🧍",
+          "text": "Nur bis zum Bauch ins Wasser gehen",
+          "richtig": true
+        },
+        {
+          "bild": "🌊",
+          "text": "Ganz weit nach hinten laufen",
+          "richtig": false
+        },
+        {
+          "bild": "🙈",
+          "text": "Die Augen zumachen und weitergehen",
+          "richtig": false
+        }
       ],
       "sticker": "🦆"
     },
@@ -103,7 +152,10 @@
       },
       "erzaehler": "lilly",
       "helfer": "mehrshad",
-      "szene": { "falsch": "springen-falsch", "richtig": "springen-richtig" },
+      "szene": {
+        "falsch": "springen-falsch",
+        "richtig": "springen-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi springt einfach los, ohne zu schauen. Unten schwimmt gerade Flossi!",
         "folge": "Bumm! Quappi und Flossi stoßen zusammen. Aua, das tut beiden weh.",
@@ -111,9 +163,21 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "👀", "text": "Erst schauen: tief genug und frei?", "richtig": true },
-        { "bild": "💨", "text": "Mit viel Anlauf einfach springen", "richtig": false },
-        { "bild": "🙈", "text": "Mit geschlossenen Augen springen", "richtig": false }
+        {
+          "bild": "👀",
+          "text": "Erst schauen: tief genug und frei?",
+          "richtig": true
+        },
+        {
+          "bild": "💨",
+          "text": "Mit viel Anlauf einfach springen",
+          "richtig": false
+        },
+        {
+          "bild": "🙈",
+          "text": "Mit geschlossenen Augen springen",
+          "richtig": false
+        }
       ],
       "sticker": "🐬"
     },
@@ -132,7 +196,10 @@
       },
       "erzaehler": "mehrshad",
       "helfer": "linus",
-      "szene": { "falsch": "schiffe-falsch", "richtig": "schiffe-richtig" },
+      "szene": {
+        "falsch": "schiffe-falsch",
+        "richtig": "schiffe-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi schwimmt ganz nah an ein großes Schiff heran.",
         "folge": "Tuuut! Der Kapitän kann Quappi kaum sehen. Die großen Wellen schaukeln Quappi wild hin und her.",
@@ -140,9 +207,21 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "🏖️", "text": "Weit weg von Schiffen baden", "richtig": true },
-        { "bild": "🚤", "text": "Neben dem Boot herschwimmen", "richtig": false },
-        { "bild": "👋", "text": "Zum Schiff hinschwimmen und winken", "richtig": false }
+        {
+          "bild": "🏖️",
+          "text": "Weit weg von Schiffen baden",
+          "richtig": true
+        },
+        {
+          "bild": "🚤",
+          "text": "Neben dem Boot herschwimmen",
+          "richtig": false
+        },
+        {
+          "bild": "👋",
+          "text": "Zum Schiff hinschwimmen und winken",
+          "richtig": false
+        }
       ],
       "sticker": "⚓"
     },
@@ -161,7 +240,10 @@
       },
       "erzaehler": "lilly",
       "helfer": "linus",
-      "szene": { "falsch": "hilferufen-falsch", "richtig": "hilferufen-richtig" },
+      "szene": {
+        "falsch": "hilferufen-falsch",
+        "richtig": "hilferufen-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi ruft zum Spaß ganz laut: „Hilfe! Hilfe!“",
         "folge": "Linus rennt sofort los, um zu helfen. Aber es war nur Spaß. Jetzt muss Linus wieder zurück, und vielleicht braucht gerade ein anderes Kind seine Hilfe.",
@@ -169,9 +251,21 @@
       },
       "frage": "Was ist richtig?",
       "antworten": [
-        { "bild": "📣", "text": "Nur rufen, wenn wirklich jemand Hilfe braucht", "richtig": true },
-        { "bild": "😜", "text": "Zum Spaß „Hilfe!“ rufen", "richtig": false },
-        { "bild": "🤫", "text": "Ganz leise sein, wenn jemand Hilfe braucht", "richtig": false }
+        {
+          "bild": "📣",
+          "text": "Nur rufen, wenn wirklich jemand Hilfe braucht",
+          "richtig": true
+        },
+        {
+          "bild": "😜",
+          "text": "Zum Spaß „Hilfe!“ rufen",
+          "richtig": false
+        },
+        {
+          "bild": "🤫",
+          "text": "Ganz leise sein, wenn jemand Hilfe braucht",
+          "richtig": false
+        }
       ],
       "sticker": "🛟"
     },
@@ -190,7 +284,10 @@
       },
       "erzaehler": "mehrshad",
       "helfer": "lilly",
-      "szene": { "falsch": "kraft-falsch", "richtig": "kraft-richtig" },
+      "szene": {
+        "falsch": "kraft-falsch",
+        "richtig": "kraft-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi will zur weit entfernten Boje schwimmen. „Das schaffe ich locker!“",
         "folge": "Puh! Auf dem Rückweg ist Quappi ganz müde. Zum Glück paddelt Mehrshad mit dem Rettungsbrett heran.",
@@ -198,9 +295,21 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "🏊", "text": "Nur so weit schwimmen, wie ich sicher zurückkomme", "richtig": true },
-        { "bild": "🎯", "text": "Bis zur ganz weit entfernten Boje schwimmen", "richtig": false },
-        { "bild": "🏁", "text": "Wettschwimmen, bis man nicht mehr kann", "richtig": false }
+        {
+          "bild": "🏊",
+          "text": "Nur so weit schwimmen, wie ich sicher zurückkomme",
+          "richtig": true
+        },
+        {
+          "bild": "🎯",
+          "text": "Bis zur ganz weit entfernten Boje schwimmen",
+          "richtig": false
+        },
+        {
+          "bild": "🏁",
+          "text": "Wettschwimmen, bis man nicht mehr kann",
+          "richtig": false
+        }
       ],
       "sticker": "⭐"
     },
@@ -219,7 +328,10 @@
       },
       "erzaehler": "lilly",
       "helfer": "laura",
-      "szene": { "falsch": "sauberkeit-falsch", "richtig": "sauberkeit-richtig" },
+      "szene": {
+        "falsch": "sauberkeit-falsch",
+        "richtig": "sauberkeit-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi isst Chips und wirft die leere Tüte und die Dose einfach ins Wasser.",
         "folge": "Bäh! Das Wasser wird schmutzig, und Flossi der Fisch ist ganz traurig.",
@@ -227,9 +339,21 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "🗑️", "text": "Den Müll in den Mülleimer werfen", "richtig": true },
-        { "bild": "🏝️", "text": "Den Müll im Sand verstecken", "richtig": false },
-        { "bild": "💧", "text": "Den Müll ins Wasser werfen", "richtig": false }
+        {
+          "bild": "🗑️",
+          "text": "Den Müll in den Mülleimer werfen",
+          "richtig": true
+        },
+        {
+          "bild": "🏝️",
+          "text": "Den Müll im Sand verstecken",
+          "richtig": false
+        },
+        {
+          "bild": "💧",
+          "text": "Den Müll ins Wasser werfen",
+          "richtig": false
+        }
       ],
       "sticker": "🐟"
     },
@@ -249,7 +373,10 @@
       },
       "erzaehler": "mehrshad",
       "helfer": "lina",
-      "szene": { "falsch": "gewitter-falsch", "richtig": "gewitter-richtig" },
+      "szene": {
+        "falsch": "gewitter-falsch",
+        "richtig": "gewitter-richtig"
+      },
       "geschichte": {
         "falsch": "Dunkle Wolken kommen, und es donnert. Quappi schwimmt trotzdem einfach weiter.",
         "folge": "Zack! Ein Blitz schlägt ins Wasser ein. Quappi erschrickt sehr. Das ist gefährlich!",
@@ -257,9 +384,21 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "🏠", "text": "Sofort raus aus dem Wasser und ins Haus", "richtig": true },
-        { "bild": "🏊", "text": "Einfach weiterschwimmen", "richtig": false },
-        { "bild": "🤿", "text": "Unter Wasser tauchen", "richtig": false }
+        {
+          "bild": "🏠",
+          "text": "Sofort raus aus dem Wasser und ins Haus",
+          "richtig": true
+        },
+        {
+          "bild": "🏊",
+          "text": "Einfach weiterschwimmen",
+          "richtig": false
+        },
+        {
+          "bild": "🤿",
+          "text": "Unter Wasser tauchen",
+          "richtig": false
+        }
       ],
       "sticker": "🌈"
     },
@@ -278,7 +417,10 @@
       },
       "erzaehler": "lilly",
       "helfer": "mehrshad",
-      "szene": { "falsch": "magen-falsch", "richtig": "magen-richtig" },
+      "szene": {
+        "falsch": "magen-falsch",
+        "richtig": "magen-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi isst einen riesigen Burger mit Pommes und springt gleich danach ins Wasser.",
         "folge": "Oh weh! Quappi hat Bauchweh, wird ganz grün im Gesicht und ist ganz schlapp.",
@@ -286,9 +428,21 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "🍌", "text": "Eine Kleinigkeit essen und kurz warten", "richtig": true },
-        { "bild": "🍔", "text": "Ganz viel essen und sofort ins Wasser", "richtig": false },
-        { "bild": "🚫", "text": "Den ganzen Tag gar nichts essen", "richtig": false }
+        {
+          "bild": "🍌",
+          "text": "Eine Kleinigkeit essen und kurz warten",
+          "richtig": true
+        },
+        {
+          "bild": "🍔",
+          "text": "Ganz viel essen und sofort ins Wasser",
+          "richtig": false
+        },
+        {
+          "bild": "🚫",
+          "text": "Den ganzen Tag gar nichts essen",
+          "richtig": false
+        }
       ],
       "sticker": "🍉"
     },
@@ -307,7 +461,10 @@
       },
       "erzaehler": "mehrshad",
       "helfer": "laura",
-      "szene": { "falsch": "luftmatratze-falsch", "richtig": "luftmatratze-richtig" },
+      "szene": {
+        "falsch": "luftmatratze-falsch",
+        "richtig": "luftmatratze-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi liegt auf der Luftmatratze und paddelt weit hinaus. Dann kommt Wind.",
         "folge": "Huiii! Der Wind treibt Quappi weit weg, und die Luftmatratze verliert Luft. Zum Glück kommt Laura schnell mit dem Rettungsbrett.",
@@ -315,15 +472,27 @@
       },
       "frage": "Was hätte Quappi besser machen sollen?",
       "antworten": [
-        { "bild": "🧍", "text": "Nur da spielen, wo ich stehen kann", "richtig": true },
-        { "bild": "🌬️", "text": "Mit der Luftmatratze weit hinauspaddeln", "richtig": false },
-        { "bild": "😴", "text": "Auf der Luftmatratze einschlafen", "richtig": false }
+        {
+          "bild": "🧍",
+          "text": "Nur da spielen, wo ich stehen kann",
+          "richtig": true
+        },
+        {
+          "bild": "🌬️",
+          "text": "Mit der Luftmatratze weit hinauspaddeln",
+          "richtig": false
+        },
+        {
+          "bild": "😴",
+          "text": "Auf der Luftmatratze einschlafen",
+          "richtig": false
+        }
       ],
       "sticker": "🦩"
     },
     {
       "id": "erschoepfung",
-      "bereich": "selbstrettung",
+      "bereich": "kraft",
       "nummer": 1,
       "titel": "Müde im Wasser",
       "icon": "😮‍💨",
@@ -337,7 +506,10 @@
       },
       "erzaehler": "lilly",
       "helfer": "mehrshad",
-      "szene": { "falsch": "erschoepfung-falsch", "richtig": "erschoepfung-richtig" },
+      "szene": {
+        "falsch": "erschoepfung-falsch",
+        "richtig": "erschoepfung-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi ist müde, strampelt aber wild weiter.",
         "folge": "Puh, puh! Quappi wird immer müder und schafft es kaum noch.",
@@ -345,15 +517,118 @@
       },
       "frage": "Quappi ist müde. Was soll Quappi tun?",
       "antworten": [
-        { "bild": "🛌", "text": "Ruhig auf den Rücken legen und ausruhen", "richtig": true },
-        { "bild": "💦", "text": "Ganz schnell weiterstrampeln", "richtig": false },
-        { "bild": "🤸", "text": "Wild herumzappeln", "richtig": false }
+        {
+          "bild": "🛌",
+          "text": "Ruhig auf den Rücken legen und ausruhen",
+          "richtig": true
+        },
+        {
+          "bild": "💦",
+          "text": "Ganz schnell weiterstrampeln",
+          "richtig": false,
+          "warumFalsch": "Schnelles Strampeln kostet noch mehr Kraft. Dann wird Quappi noch müder."
+        },
+        {
+          "bild": "🤸",
+          "text": "Wild herumzappeln",
+          "richtig": false,
+          "warumFalsch": "Zappeln macht müde und hilft nicht. Ruhig liegen spart Kraft."
+        }
       ],
-      "sticker": "🥈"
+      "sticker": "🥈",
+      "schritte": [
+        {
+          "id": "rueckenlage",
+          "titel": "So liegst du auf dem Rücken",
+          "szene": "ruecken-detail",
+          "text": "So geht die Rückenlage: Leg dich flach und ganz locker auf den Rücken. Die Ohren sind im Wasser. Das Kinn ziehst du ein bisschen zur Brust. Hände und Beine bewegst du nur ganz wenig.",
+          "warum": "Wenn du flach und locker liegst, trägt dich das Wasser. Mit kleinen Bewegungen bleibst du im Gleichgewicht und brauchst kaum Kraft.",
+          "herkunft": "abgeleitet",
+          "erwachsene": "PDF: „Lege dich flach und möglichst locker auf den Rücken. Der Kopf liegt bis zu den Ohren im Wasser; ziehe das Kinn leicht zur Brust. Halte mit kleinen Bewegungen von Händen und Beinen das Gleichgewicht.“ Abgeleitet: Wer flach und entspannt liegt, wird vom Wasser getragen.",
+          "frage": "Warum bewegst du Hände und Beine nur ganz wenig?",
+          "antworten": [
+            {
+              "bild": "🔋",
+              "text": "Damit ich im Gleichgewicht bleibe und Kraft spare",
+              "richtig": true
+            },
+            {
+              "bild": "🚀",
+              "text": "Damit ich ganz schnell vorwärtskomme",
+              "richtig": false,
+              "warumFalsch": "Du willst jetzt nicht schnell sein. Du willst dich ausruhen."
+            },
+            {
+              "bild": "🌊",
+              "text": "Damit ich große Wellen mache",
+              "richtig": false,
+              "warumFalsch": "Wellen helfen dir nicht. Kleine Bewegungen halten dich ruhig im Gleichgewicht."
+            }
+          ]
+        },
+        {
+          "id": "aufmerksam",
+          "titel": "Mach auf dich aufmerksam",
+          "szene": "aufmerksam",
+          "text": "Bleib ruhig liegen und erhol dich. Und wenn es geht: Ruf oder winke, damit andere dich bemerken.",
+          "warum": "Nur wer dich bemerkt, kann dir helfen.",
+          "herkunft": "abgeleitet",
+          "erwachsene": "PDF: „Bleibe ruhig, erhole dich und mache andere auf dich aufmerksam, wenn es möglich ist.“ Abgeleitet: Hilfe kann nur kommen, wenn jemand die Notlage bemerkt.",
+          "frage": "Du bist müde und liegst auf dem Rücken. Was machst du noch?",
+          "antworten": [
+            {
+              "bild": "🙋",
+              "text": "Rufen oder winken, damit mir jemand hilft",
+              "richtig": true
+            },
+            {
+              "bild": "🤫",
+              "text": "Ganz still sein, damit es keiner merkt",
+              "richtig": false,
+              "warumFalsch": "Wenn es keiner merkt, kann dir auch keiner helfen."
+            },
+            {
+              "bild": "🏊",
+              "text": "Schnell ganz weit rausschwimmen",
+              "richtig": false,
+              "warumFalsch": "Du bist doch müde! Weit rausschwimmen kostet Kraft, und dort sieht dich keiner."
+            }
+          ]
+        },
+        {
+          "id": "bauchlage",
+          "titel": "Bei Wellen: auf den Bauch",
+          "szene": "bauchlage",
+          "text": "Bei unruhigem Wasser ist die Rückenlage schwer. Dann leg dich entspannt auf den Bauch, das Gesicht im Wasser. Atme langsam ins Wasser aus. Nur zum Einatmen hebst du kurz den Mund aus dem Wasser.",
+          "warum": "Bei Wellen schwappt dir auf dem Rücken Wasser ins Gesicht. Auf dem Bauch stört dich das nicht, und du sparst trotzdem Kraft.",
+          "herkunft": "abgeleitet",
+          "erwachsene": "PDF: „Lege dich entspannt auf den Bauch und das Gesicht ins Wasser. Atme langsam ins Wasser aus. Hebe nur zum Einatmen kurz den Mund über die Oberfläche. Nutze diese Lage besonders bei unruhigem Wasser, wenn die Rückenlage schwerfällt.“ Abgeleitet: In Rückenlage schlagen Wellen über das Gesicht.",
+          "frage": "Das Wasser ist ganz unruhig, und du bist müde. Wie ruhst du dich aus?",
+          "antworten": [
+            {
+              "bild": "🤿",
+              "text": "Auf dem Bauch: Gesicht ins Wasser und langsam ausatmen",
+              "richtig": true
+            },
+            {
+              "bild": "💦",
+              "text": "Schnell gegen die Wellen schwimmen",
+              "richtig": false,
+              "warumFalsch": "Gegen Wellen schwimmen kostet viel Kraft. Du willst dich ja ausruhen."
+            },
+            {
+              "bild": "😤",
+              "text": "Die Luft ganz lange anhalten",
+              "richtig": false,
+              "warumFalsch": "Luft anhalten strengt an. Atme langsam ins Wasser aus und hol dann kurz neue Luft."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "krampf",
-      "bereich": "selbstrettung",
+      "bereich": "kraft",
       "nummer": 2,
       "titel": "Krampf",
       "icon": "🦵",
@@ -367,7 +642,10 @@
       },
       "erzaehler": "mehrshad",
       "helfer": "lina",
-      "szene": { "falsch": "krampf-falsch", "richtig": "krampf-richtig" },
+      "szene": {
+        "falsch": "krampf-falsch",
+        "richtig": "krampf-richtig"
+      },
       "geschichte": {
         "falsch": "Autsch! Quappi bekommt im Wasser einen Krampf in der Wade und strampelt ganz wild.",
         "folge": "Der Krampf wird gar nicht besser, und Quappi wird ganz müde.",
@@ -375,16 +653,179 @@
       },
       "frage": "Quappi hat einen Krampf. Was soll Quappi tun?",
       "antworten": [
-        { "bild": "🧘", "text": "Ruhig bleiben und den Muskel dehnen", "richtig": true },
-        { "bild": "💦", "text": "Ganz wild strampeln", "richtig": false },
-        { "bild": "🏊", "text": "Einfach weiter bis ans Ende schwimmen", "richtig": false }
+        {
+          "bild": "🧘",
+          "text": "Ruhig bleiben und den Muskel dehnen",
+          "richtig": true
+        },
+        {
+          "bild": "💦",
+          "text": "Ganz wild strampeln",
+          "richtig": false,
+          "warumFalsch": "Wildes Strampeln macht den Krampf nicht weg. Es macht nur müde."
+        },
+        {
+          "bild": "🏊",
+          "text": "Einfach weiter bis ans Ende schwimmen",
+          "richtig": false,
+          "warumFalsch": "Mit einem Krampf kannst du nicht gut schwimmen. Erst muss der Krampf weg."
+        }
       ],
-      "sticker": "🦵"
+      "sticker": "🦵",
+      "schritte": [
+        {
+          "id": "oberschenkel",
+          "titel": "Krampf im Oberschenkel",
+          "szene": "dehnen-oberschenkel",
+          "text": "Krampf im Oberschenkel? Leg dich auf den Rücken. Fass dein Bein am Fußgelenk. Zieh die Ferse vorsichtig zum Po.",
+          "warum": "Bei einem Krampf zieht sich der Muskel ganz fest zusammen. Wenn du ihn vorsichtig lang ziehst, lässt der Krampf nach.",
+          "herkunft": "abgeleitet",
+          "erwachsene": "PDF: „Oberschenkel: Auf den Rücken legen. Unterschenkel am Fußgelenk fassen. Ferse vorsichtig zum Gesäß ziehen.“ und „dehne den betroffenen Muskel im Wasser, bis der Krampf nachlässt“. Abgeleitet: Ein Krampf ist ein stark zusammengezogener Muskel; Dehnen zieht ihn wieder lang.",
+          "frage": "Der Krampf ist im Oberschenkel. Was machst du?",
+          "antworten": [
+            {
+              "bild": "🦶",
+              "text": "Auf den Rücken legen und die Ferse zum Po ziehen",
+              "richtig": true
+            },
+            {
+              "bild": "🦵",
+              "text": "Das Bein ganz schnell schütteln",
+              "richtig": false,
+              "warumFalsch": "Schütteln dehnt den Muskel nicht. Zieh die Ferse ruhig zum Po."
+            },
+            {
+              "bild": "✊",
+              "text": "Eine Faust machen",
+              "richtig": false,
+              "warumFalsch": "Das hilft bei einem Krampf in den Fingern. Beim Oberschenkel ziehst du die Ferse zum Po."
+            }
+          ]
+        },
+        {
+          "id": "wade",
+          "titel": "Krampf in der Wade",
+          "szene": "dehnen-wade",
+          "text": "Krampf in der Wade? Leg dich auf den Rücken. Zieh die Fußspitze zu dir heran. Mit der anderen Hand drückst du das Bein über dem Knie gerade.",
+          "warum": "So wird die Wade hinten am Bein lang gezogen. Dann lässt der Krampf los.",
+          "herkunft": "abgeleitet",
+          "erwachsene": "PDF: „Wade: Auf den Rücken legen. Fußspitze zum Körper ziehen. Das Bein mit der freien Hand oberhalb des Knies strecken.“ Abgeleitet: Bei gestrecktem Knie und herangezogener Fußspitze wird die Wadenmuskulatur gedehnt.",
+          "frage": "Der Krampf ist in der Wade. Wohin ziehst du die Fußspitze?",
+          "antworten": [
+            {
+              "bild": "👈",
+              "text": "Zu mir heran",
+              "richtig": true
+            },
+            {
+              "bild": "👉",
+              "text": "Weit weg von mir",
+              "richtig": false,
+              "warumFalsch": "Dann wird die Wade noch kürzer, und der Krampf bleibt. Zieh die Fußspitze zu dir."
+            },
+            {
+              "bild": "🤷",
+              "text": "Gar nicht, ich lasse den Fuß hängen",
+              "richtig": false,
+              "warumFalsch": "Von allein geht der Krampf nicht so schnell weg. Zieh die Fußspitze zu dir, das dehnt die Wade."
+            }
+          ]
+        },
+        {
+          "id": "finger",
+          "titel": "Krampf in den Fingern",
+          "szene": "dehnen-finger",
+          "mitmachen": true,
+          "text": "Krampf in den Fingern? Mach eine Faust. Dann streck die Finger schnell und ganz lang aus. Das machst du ein paar Mal.",
+          "warum": "Faust und lang, Faust und lang: So werden die Muskeln in der Hand wieder locker.",
+          "herkunft": "abgeleitet",
+          "erwachsene": "PDF: „Finger: Finger wiederholt zur Faust schließen. Die Finger anschließend zügig und deutlich strecken.“ Abgeleitet: Der Wechsel aus Anspannen und Strecken lockert die verkrampfte Muskulatur.",
+          "frage": "Krampf in den Fingern. Was hilft?",
+          "antworten": [
+            {
+              "bild": "🖐️",
+              "text": "Faust machen und dann die Finger ganz lang strecken",
+              "richtig": true
+            },
+            {
+              "bild": "🧊",
+              "text": "Die Hand ganz still halten",
+              "richtig": false,
+              "warumFalsch": "Still halten löst den Krampf nicht. Mach eine Faust und streck die Finger dann lang."
+            },
+            {
+              "bild": "🦶",
+              "text": "Die Ferse zum Po ziehen",
+              "richtig": false,
+              "warumFalsch": "Das hilft beim Oberschenkel. Bei den Fingern machst du eine Faust und streckst sie dann lang."
+            }
+          ]
+        },
+        {
+          "id": "unterarm",
+          "titel": "Krampf im Unterarm",
+          "szene": "dehnen-unterarm",
+          "mitmachen": true,
+          "text": "Krampf im Unterarm? Leg die Handflächen aneinander. Dann dreh die Hände, bis die Fingerspitzen zu deiner Brust zeigen.",
+          "warum": "Beim Drehen wird der Unterarm gedehnt, und der Krampf lässt nach.",
+          "herkunft": "abgeleitet",
+          "erwachsene": "PDF: „Unterarm: Handflächen aneinanderlegen. Hände drehen, bis die Fingerspitzen zur Brust zeigen.“ Abgeleitet: Die Drehung dehnt die Unterarmmuskulatur.",
+          "frage": "Krampf im Unterarm. Was machst du?",
+          "antworten": [
+            {
+              "bild": "🙏",
+              "text": "Handflächen aneinanderlegen und die Hände drehen",
+              "richtig": true
+            },
+            {
+              "bild": "👏",
+              "text": "Ganz laut klatschen",
+              "richtig": false,
+              "warumFalsch": "Klatschen dehnt den Arm nicht. Leg die Hände ruhig aneinander und dreh sie."
+            },
+            {
+              "bild": "💪",
+              "text": "Den Arm ganz fest anspannen",
+              "richtig": false,
+              "warumFalsch": "Anspannen macht den Krampf noch fester. Der Muskel muss gedehnt werden."
+            }
+          ]
+        },
+        {
+          "id": "danach",
+          "titel": "Nach dem Krampf",
+          "szene": "krampf-danach",
+          "text": "Der Krampf ist weg? Dann geh aus dem Wasser. An Land wärmst du den Muskel und machst ihn locker. Heute schwimmst du nicht mehr.",
+          "warum": "Der Muskel ist noch müde. Der Krampf kann schnell wiederkommen.",
+          "herkunft": "abgeleitet",
+          "erwachsene": "PDF: „Danach: Verlasse das Wasser. Wärme und lockere den Muskel an Land. Schwimme an diesem Tag nicht weiter.“ Abgeleitet: Ein Muskel, der gerade gekrampft hat, krampft leicht erneut.",
+          "frage": "Der Krampf ist weg. Warum schwimmst du heute nicht mehr?",
+          "antworten": [
+            {
+              "bild": "🔁",
+              "text": "Weil der Krampf wiederkommen kann",
+              "richtig": true
+            },
+            {
+              "bild": "🥱",
+              "text": "Weil Schwimmen langweilig ist",
+              "richtig": false,
+              "warumFalsch": "Schwimmen ist toll! Aber dein Muskel braucht heute eine Pause."
+            },
+            {
+              "bild": "🌧️",
+              "text": "Weil es gleich regnet",
+              "richtig": false,
+              "warumFalsch": "Mit dem Wetter hat das nichts zu tun. Dein Muskel braucht eine Pause, sonst kommt der Krampf wieder."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "stroemung",
-      "bereich": "selbstrettung",
-      "nummer": 3,
+      "bereich": "stroemung",
+      "nummer": 1,
       "titel": "Strömung",
       "icon": "🏞️",
       "original": "3.1 Strömungen: Unterschätze fließendes Wasser nie. An Brückenpfeilern, Felsen, Büschen, Bäumen und anderen Hindernissen können gefährliche Wirbel entstehen. Halte deshalb Abstand.\nWenn dich eine Strömung erfasst: Schwimme nicht gegen die Strömung an. Lass dich mit der Strömung treiben und bewege dich dabei schräg zum nächstgelegenen Ufer. Wähle den kürzesten sicheren Weg ans Ufer und meide Hindernisse. Wenn du erschöpft bist, lege dich auf den Rücken. Treibe mit Füßen und Blick nach vorn und korrigiere die Richtung vorsichtig mit den Armen.\nMerksatz: Mit der Strömung schräg zum Ufer, niemals kraftvoll dagegen.",
@@ -397,7 +838,10 @@
       },
       "erzaehler": "lilly",
       "helfer": "linus",
-      "szene": { "falsch": "stroemung-falsch", "richtig": "stroemung-richtig" },
+      "szene": {
+        "falsch": "stroemung-falsch",
+        "richtig": "stroemung-richtig"
+      },
       "geschichte": {
         "falsch": "Im Fluss zieht das Wasser Quappi mit. Quappi schwimmt mit aller Kraft dagegen an.",
         "folge": "Quappi strampelt und strampelt, kommt aber kein bisschen vorwärts und wird ganz müde.",
@@ -405,16 +849,28 @@
       },
       "frage": "Die Strömung zieht Quappi mit. Was ist richtig?",
       "antworten": [
-        { "bild": "↘️", "text": "Mit dem Wasser schräg zum Ufer schwimmen", "richtig": true },
-        { "bild": "⬆️", "text": "Mit aller Kraft dagegen schwimmen", "richtig": false },
-        { "bild": "🪨", "text": "Zu den Felsen und Brückenpfeilern schwimmen", "richtig": false }
+        {
+          "bild": "↘️",
+          "text": "Mit dem Wasser schräg zum Ufer schwimmen",
+          "richtig": true
+        },
+        {
+          "bild": "⬆️",
+          "text": "Mit aller Kraft dagegen schwimmen",
+          "richtig": false
+        },
+        {
+          "bild": "🪨",
+          "text": "Zu den Felsen und Brückenpfeilern schwimmen",
+          "richtig": false
+        }
       ],
       "sticker": "🥇"
     },
     {
       "id": "wirbel",
-      "bereich": "selbstrettung",
-      "nummer": 4,
+      "bereich": "stroemung",
+      "nummer": 2,
       "titel": "Wirbel",
       "icon": "🌀",
       "original": "3.2 Wirbel und Strudel\nOberflächenwirbel: Wo Strömungen zusammentreffen, können sich Wirbel bilden, etwa am Zusammenfluss zweier Flüsse, an Flusskrümmungen, Uferbuchten, Buhnen oder Bauwerken. Reicht ein Wirbel nicht bis zum Grund, zieht er dich nicht nach unten. Bleibe ruhig und lass dich treiben, bis seine Wirkung nachlässt.\nGründiger Wirbel: Ein gründiger Wirbel reicht bis zum Gewässerboden und zieht Wasser in seiner Mitte nach unten, ähnlich wie beim Ablaufen einer Badewanne. Wirst du hineingezogen, liegt die größte Rettungschance darin, am Grund seitlich aus dem Wirbel wegzutauchen.",
@@ -427,7 +883,10 @@
       },
       "erzaehler": "mehrshad",
       "helfer": "laura",
-      "szene": { "falsch": "wirbel-falsch", "richtig": "wirbel-richtig" },
+      "szene": {
+        "falsch": "wirbel-falsch",
+        "richtig": "wirbel-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi ist in einen Wirbel geraten und kämpft ganz wild dagegen an.",
         "folge": "Quappi dreht sich im Kreis und wird vom Kämpfen ganz erschöpft.",
@@ -435,16 +894,28 @@
       },
       "frage": "Quappi ist in einem Wirbel. Was soll Quappi tun?",
       "antworten": [
-        { "bild": "😌", "text": "Ruhig bleiben und treiben lassen", "richtig": true },
-        { "bild": "😱", "text": "Ganz wild dagegen kämpfen", "richtig": false },
-        { "bild": "🔄", "text": "Mitten in den Wirbel hineinschwimmen", "richtig": false }
+        {
+          "bild": "😌",
+          "text": "Ruhig bleiben und treiben lassen",
+          "richtig": true
+        },
+        {
+          "bild": "😱",
+          "text": "Ganz wild dagegen kämpfen",
+          "richtig": false
+        },
+        {
+          "bild": "🔄",
+          "text": "Mitten in den Wirbel hineinschwimmen",
+          "richtig": false
+        }
       ],
       "sticker": "🌀"
     },
     {
       "id": "boot",
-      "bereich": "selbstrettung",
-      "nummer": 5,
+      "bereich": "unfaelle",
+      "nummer": 1,
       "titel": "Boot umgekippt",
       "icon": "🛶",
       "original": "4. Nach einer Bootskenterung: Bleibe beim Boot und halte dich daran fest, solange es nicht untergeht. Der Weg zum Ufer ist oft weiter, als er aussieht. Bewahre Ruhe, rufe oder winke nach Hilfe. Zählt alle Personen und prüft, ob jemand unter das Boot geraten ist. Haltet euch nach Möglichkeit gegenseitig fest. Richtet das Boot nur auf, wenn dabei niemand gefährdet wird.\nIm Boot immer Rettungsweste tragen.",
@@ -457,7 +928,10 @@
       },
       "erzaehler": "lilly",
       "helfer": "linus",
-      "szene": { "falsch": "boot-falsch", "richtig": "boot-richtig" },
+      "szene": {
+        "falsch": "boot-falsch",
+        "richtig": "boot-richtig"
+      },
       "geschichte": {
         "falsch": "Quappis Boot ist umgekippt. Quappi denkt: „Das Ufer ist ja gleich da!“ und schwimmt allein los.",
         "folge": "Das Ufer ist viel weiter weg, als es aussah. Quappi wird müde. Gut, dass Quappi eine Rettungsweste trägt!",
@@ -465,16 +939,28 @@
       },
       "frage": "Das Boot ist umgekippt. Was soll Quappi tun?",
       "antworten": [
-        { "bild": "🛶", "text": "Am Boot festhalten und winken", "richtig": true },
-        { "bild": "🏊", "text": "Allein zum Ufer schwimmen", "richtig": false },
-        { "bild": "🤿", "text": "Unter das Boot tauchen", "richtig": false }
+        {
+          "bild": "🛶",
+          "text": "Am Boot festhalten und winken",
+          "richtig": true
+        },
+        {
+          "bild": "🏊",
+          "text": "Allein zum Ufer schwimmen",
+          "richtig": false
+        },
+        {
+          "bild": "🤿",
+          "text": "Unter das Boot tauchen",
+          "richtig": false
+        }
       ],
       "sticker": "🦺"
     },
     {
       "id": "eis",
-      "bereich": "selbstrettung",
-      "nummer": 6,
+      "bereich": "unfaelle",
+      "nummer": 2,
       "titel": "Eis",
       "icon": "🧊",
       "original": "5. Eisunfälle\nBevor du das Eis betrittst: Betritt Eisflächen nur, wenn sie offiziell freigegeben sind. Gehe nie allein aufs Eis. Dunkle Stellen, Schnee, Pflanzen am Ufer sowie Zu- und Abflüsse können auf dünnes Eis hinweisen. Wenn es knackt oder knistert, lege dich sofort flach hin und krieche auf demselben Weg zum Ufer zurück.\nRichtwert: 15 cm stehend · 20 cm fließend\nWenn du eingebrochen bist: Bleibe so ruhig wie möglich, rufe laut um Hilfe und breite die Arme aus. Bewege dich vorwärts oder rückwärts zum Ufer. Wenn möglich, drücke dich mit den Füßen an der gegenüberliegenden Eiskante ab. Brich sehr dünnes Eis vor dir vorsichtig ab. Sobald das Eis trägt, schiebe oder rolle dich flach darauf und krieche zum Ufer. Suche danach sofort einen warmen Ort auf, ziehe nasse Kleidung aus und wärme dich langsam. Wähle bei Unterkühlung oder im Notfall 112.\nKälte macht Bewegungen schnell schwer.",
@@ -487,7 +973,10 @@
       },
       "erzaehler": "mehrshad",
       "helfer": "lina",
-      "szene": { "falsch": "eis-falsch", "richtig": "eis-richtig" },
+      "szene": {
+        "falsch": "eis-falsch",
+        "richtig": "eis-richtig"
+      },
       "geschichte": {
         "falsch": "Quappi geht allein auf das Eis, obwohl es nicht freigegeben ist. Plötzlich macht es: Knack!",
         "folge": "Oh nein, es knackt und knistert! Quappi bleibt stehen und hüpft vor Schreck. Das Eis bekommt noch mehr Risse.",
@@ -495,9 +984,21 @@
       },
       "frage": "Es knackt im Eis! Was soll Quappi tun?",
       "antworten": [
-        { "bild": "🐢", "text": "Flach hinlegen und zurück zum Ufer krabbeln", "richtig": true },
-        { "bild": "🦘", "text": "Hüpfen und schnell weiterrennen", "richtig": false },
-        { "bild": "🧍", "text": "Stehen bleiben und abwarten", "richtig": false }
+        {
+          "bild": "🐢",
+          "text": "Flach hinlegen und zurück zum Ufer krabbeln",
+          "richtig": true
+        },
+        {
+          "bild": "🦘",
+          "text": "Hüpfen und schnell weiterrennen",
+          "richtig": false
+        },
+        {
+          "bild": "🧍",
+          "text": "Stehen bleiben und abwarten",
+          "richtig": false
+        }
       ],
       "sticker": "⛸️"
     }

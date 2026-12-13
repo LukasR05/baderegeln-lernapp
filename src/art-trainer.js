@@ -4,7 +4,7 @@ const LOGO = './quappi-logo.png';
 const NAVY = '#1d3160', NAVYD = '#14244a', NAVYL = '#2a4378';
 const f = (n) => +n.toFixed(2);
 
-const P = {
+export const P = {
   lilly: {
     skin: '#f3cdb0', skinD: '#e0ad8c', hair: '#3b2219', hairL: '#6a4230', hairD: '#2a170f',
     iris: '#6b4426', lip: '#d8697a', style: 'straight', sh: 20, arm: 3.4, fore: 2.8, hand: 3.3, thigh: 7.6, calf: 4.4,
@@ -33,7 +33,7 @@ const P = {
 };
 
 // Geformtes Glied von (x1,y1) nach (x2,y2), Halbbreiten w1→w2, Wölbung b (links/rechts der Laufrichtung)
-function seg(x1, y1, x2, y2, w1, w2, fill, bl = 0, br = 0) {
+export function seg(x1, y1, x2, y2, w1, w2, fill, bl = 0, br = 0) {
   const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L, ny = dx / L;
   const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, wm = (w1 + w2) / 2;
   const cl = wm + 2 * bl, cr = wm + 2 * br;
@@ -329,6 +329,16 @@ export function sportTrainer(who, { pose = 'stand', mood = 'happy', look = {} } 
     left = hang(-1, { watch });
     const E = [sh + 13, -128], W = [sh + 27, -127];
     right = arm(p, S(1), E, W, { side: 1, hand: 'none' }) + pointHand(p, W);
+  } else if (pose === 'pray' || pose === 'praydown') {
+    // Unterarm dehnen: Handflächen aneinander (pray), dann Fingerspitzen zur Brust gedreht (praydown)
+    const dn = pose === 'praydown';
+    const E = (d) => (dn ? [d * (sh + 10), -129] : [d * (sh + 5), -117]);
+    const W = (d) => (dn ? [d * 3.4, -133] : [d * 2.8, -126]);
+    const y0 = dn ? -133 : -126, y1 = dn ? -114 : -145, ym = (y0 + y1) / 2, ry = Math.abs(y1 - y0) / 2;
+    left = arm(p, S(-1), E(-1), W(-1), { side: -1, hand: 'none', watch });
+    right = arm(p, S(1), E(1), W(1), { side: 1, hand: 'none' })
+      + `<ellipse cx="-2" cy="${ym}" rx="3" ry="${ry}" fill="${p.skin}"/><ellipse cx="2" cy="${ym}" rx="3" ry="${ry}" fill="${p.skin}"/>
+        <path d="M0 ${y0} V${y1}" stroke="${p.skinD}" stroke-width=".8" stroke-linecap="round"/>`;
   } else { left = hang(-1, { watch }); right = hang(1); }
   const opts = { mood, goggles: p.goggles ?? who === 'lilly', tie: p.tie };
   return `<g transform="scale(${p.tall})">${hairBack(p)}${legs(p)}${torso(p)}${left}${right}${head(p, who, opts)}</g>`;

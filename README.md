@@ -2,7 +2,7 @@
 
 Interaktive Lern-App für Kinder (ab ca. 5 Jahren), mit der sie die Baderegeln der **Schwimmschule Quappi** lernen und vor allem verstehen, **warum** es jede Regel gibt.
 
-- 10 Baderegeln + 6 Stationen „Selbstrettung“, jeweils mit animierter Szene, Frage und Begründung
+- 10 Baderegeln + 6 Stationen „Selbstrettung“ in vier Kategorien wie die PDF-Seiten, jeweils mit animierter Szene, Frage und Begründung. Selbstrettungs-Stationen haben mehrere kleine Lernschritte (`schritte` in `rules.json`), jede Kategorie endet mit einer Wiederholung.
 - Die Trainer Mehrshad und Lilly führen als Comicfiguren durch die App, Linus, Lina und Laura helfen in einzelnen Stationen
 - Alle Texte werden vorgelesen, jede Figur mit eigener Stimme
 - Großes Quiz, Sticker-Album und Urkunde zum Ausdrucken
