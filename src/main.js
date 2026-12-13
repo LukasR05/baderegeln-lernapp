@@ -1,4 +1,5 @@
 import './style.css';
+import { registerSW } from 'virtual:pwa-register';
 import rules from './content/rules.json';
 import characters from './content/characters.json';
 import { renderScene } from './scenes.js';
@@ -463,3 +464,17 @@ function route() {
 }
 window.addEventListener('hashchange', route);
 route();
+
+// Offline-Modus: neue Versionen (z. B. neue Stimmen) automatisch laden.
+// Sucht beim Öffnen, beim Zurückkehren zur App und stündlich nach Updates
+// und lädt die Seite neu, sobald eine neue Version bereitliegt.
+registerSW({
+  immediate: true,
+  onRegisteredSW(_url, reg) {
+    if (!reg) return;
+    setInterval(() => reg.update(), 60 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') reg.update();
+    });
+  },
+});
