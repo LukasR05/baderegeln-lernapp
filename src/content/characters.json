@@ -1,14 +1,24 @@
 {
-  "_hinweis": "Die Trainer sind gezeichnete Comicfiguren (keine Fotos). Aussehen: haar = Haarfarbe, frisur = kurz | zopf | lang, bart / brille = true/false. Namen und Sätze können frei geändert werden.",
+  "_hinweis": "Die Trainer sind gezeichnete Comicfiguren (keine Fotos). Aussehen: haar = Haarfarbe, frisur = kurz | zopf | lang, bart / brille = true/false. Namen und Sätze können frei geändert werden. stimme.elevenlabs = Voice-ID aus ElevenLabs (siehe README, Abschnitt Stimmen). stimme.tonhoehe / stimme.tempo gelten für die Gerätestimme, falls eine Audiodatei fehlt.",
   "quappi": {
     "name": "Quappi",
     "beschreibung": "Die kleine Kaulquappe der Schwimmschule. Quappi ist neugierig und lernt die Baderegeln gerade, genau wie du.",
-    "farbe": "#7a5232"
+    "farbe": "#7a5232",
+    "stimme": {
+      "elevenlabs": "XrExE9yKIg1WjnnlVkGX",
+      "tonhoehe": 1.5,
+      "tempo": 1.0
+    }
   },
   "freund": {
     "name": "Flossi",
     "beschreibung": "Quappis Freund, ein kleiner Fisch.",
-    "farbe": "#ff9f43"
+    "farbe": "#ff9f43",
+    "stimme": {
+      "elevenlabs": "XrExE9yKIg1WjnnlVkGX",
+      "tonhoehe": 1.4,
+      "tempo": 1.0
+    }
   },
   "trainer": [
     {
@@ -23,7 +33,16 @@
       "bart": true,
       "brille": false,
       "vorstellung": "Hallo, ich bin Mehrshad! Ich bin Schwimmtrainer und Rettungsschwimmer. Zusammen mit Lilly zeige ich dir die Baderegeln.",
-      "lob": ["Super gemacht!", "Klasse, das hast du dir gut gemerkt!", "Wow, du bist ein echter Baderegel-Profi!"]
+      "lob": [
+        "Super gemacht!",
+        "Klasse, das hast du dir gut gemerkt!",
+        "Wow, du bist ein echter Baderegel-Profi!"
+      ],
+      "stimme": {
+        "elevenlabs": "TX3LPaxmHKxFdv7VOQHJ",
+        "tonhoehe": 0.9,
+        "tempo": 0.95
+      }
     },
     {
       "id": "lilly",
@@ -37,7 +56,16 @@
       "bart": false,
       "brille": false,
       "vorstellung": "Hallo, ich bin Lilly! Ich bin Schwimmtrainerin und Rettungsschwimmerin. Komm, wir helfen Quappi!",
-      "lob": ["Toll gemacht!", "Prima, genau so ist es richtig!", "Das war super! Quappi ist stolz auf dich."]
+      "lob": [
+        "Toll gemacht!",
+        "Prima, genau so ist es richtig!",
+        "Das war super! Quappi ist stolz auf dich."
+      ],
+      "stimme": {
+        "elevenlabs": "cgSgspJ2msm6clMCkdW9",
+        "tonhoehe": 1.15,
+        "tempo": 0.95
+      }
     },
     {
       "id": "linus",
@@ -51,7 +79,14 @@
       "bart": false,
       "brille": false,
       "vorstellung": "Ich bin Linus, Schwimmtrainer und Rettungsschwimmer. Wenn jemand Hilfe braucht, bin ich zur Stelle!",
-      "lob": ["Stark! Das hast du richtig gut gemacht!"]
+      "lob": [
+        "Stark! Das hast du richtig gut gemacht!"
+      ],
+      "stimme": {
+        "elevenlabs": "bIHbv24MWmeRgasZH58o",
+        "tonhoehe": 1.0,
+        "tempo": 0.95
+      }
     },
     {
       "id": "lina",
@@ -65,7 +100,14 @@
       "bart": false,
       "brille": false,
       "vorstellung": "Ich bin Lina, Schwimmtrainerin und Rettungsschwimmerin. Ich passe gut auf euch auf!",
-      "lob": ["Spitze! Du bist richtig schlau!"]
+      "lob": [
+        "Spitze! Du bist richtig schlau!"
+      ],
+      "stimme": {
+        "elevenlabs": "EXAVITQu4vr4xnSDxMaL",
+        "tonhoehe": 1.2,
+        "tempo": 0.92
+      }
     },
     {
       "id": "laura",
@@ -79,7 +121,15 @@
       "bart": false,
       "brille": true,
       "vorstellung": "Ich bin Laura, Schwimmtrainerin und Rettungsschwimmerin. Schön, dass du da bist!",
-      "lob": ["Hurra! Das hast du toll gelöst!"]
+      "lob": [
+        "Hurra! Das hast du toll gelöst!"
+      ],
+      "stimme": {
+        "elevenlabs": "FGY2WhTYpPnrIDTdsKH5",
+        "tonhoehe": 1.1,
+        "tempo": 0.95
+      }
     }
-  ]
+  ],
+  "stimmenModell": "eleven_multilingual_v2"
 }
