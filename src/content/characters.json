@@ -1,11 +1,11 @@
 {
-  "_hinweis": "Die Trainer sind gezeichnete Comicfiguren (keine Fotos). Aussehen: haar = Haarfarbe, frisur = kurz | zopf | lang, bart / brille = true/false. Namen und Sätze können frei geändert werden. stimme.elevenlabs = Voice-ID aus ElevenLabs (siehe README, Abschnitt Stimmen). stimme.ersatz wird genommen, wenn die Hauptstimme mit dem Konto nicht nutzbar ist (z. B. Library-Stimme im Gratis-Tarif). stimme.tonhoehe / stimme.tempo gelten für die Gerätestimme, falls eine Audiodatei fehlt.",
+  "_hinweis": "Die Trainer sind gezeichnete Comicfiguren (keine Fotos). Aussehen: haar = Haarfarbe, frisur = kurz | zopf | lang, bart / brille = true/false. Namen und Sätze können frei geändert werden. stimme.elevenlabs = Voice-ID aus ElevenLabs (siehe README, Abschnitt Stimmen). Statt einer ID geht auch \"name:Stimmenname\" für eine Stimme aus \"Meine Stimmen\". stimme.ersatz wird genommen, wenn die Hauptstimme mit dem Konto nicht nutzbar ist (z. B. Library-Stimme im Gratis-Tarif). stimme.tonhoehe / stimme.tempo gelten für die Gerätestimme, falls eine Audiodatei fehlt.",
   "quappi": {
     "name": "Quappi",
     "beschreibung": "Die kleine Kaulquappe der Schwimmschule. Quappi ist neugierig und lernt die Baderegeln gerade, genau wie du.",
     "farbe": "#7a5232",
     "stimme": {
-      "elevenlabs": "XrExE9yKIg1WjnnlVkGX",
+      "elevenlabs": "name:Snippy Bamboozle",
       "ersatz": "XrExE9yKIg1WjnnlVkGX",
       "tonhoehe": 1.5,
       "tempo": 1.0

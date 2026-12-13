@@ -57,14 +57,39 @@ let stopReason = '';
 
 const broken = new Set(); // Stimmen, die mit diesem Konto nicht gehen (z. B. Library-Stimme im Gratis-Tarif)
 
+// Stimmen dürfen auch per Name angegeben werden: "name:Snippy Bamboozle".
+// Die ID wird dann aus "Meine Stimmen" des Kontos gesucht (Schlüssel braucht dafür die Berechtigung "Voices: Read").
+const resolved = new Map();
+async function resolveVoice(spec) {
+  if (!spec.startsWith('name:')) return spec;
+  if (resolved.has(spec)) return resolved.get(spec);
+  const name = spec.slice(5).trim().toLowerCase();
+  let id = null;
+  try {
+    const res = await fetch(`${API}/v1/voices`, { headers: { 'xi-api-key': key } });
+    if (res.ok) {
+      const data = await res.json();
+      id = (data.voices || []).find((x) => (x.name || '').toLowerCase().includes(name))?.voice_id || null;
+      console.log(id ? `Stimme "${spec.slice(5)}" gefunden: ${id}` : `::warning::Stimme "${spec.slice(5)}" nicht in "Meine Stimmen" gefunden.`);
+    } else {
+      console.log(`::warning::Stimmenliste nicht lesbar (${res.status}). Hat der API-Schlüssel die Berechtigung "Voices: Read"?`);
+    }
+  } catch (e) {
+    console.log(`::warning::Stimmenliste nicht lesbar: ${e.message}`);
+  }
+  resolved.set(spec, id);
+  return id;
+}
+
 async function tts(line) {
   const v = voiceOf(characters, line.who);
-  if (v.elevenlabs && !broken.has(v.elevenlabs)) {
+  const main = v.elevenlabs ? await resolveVoice(v.elevenlabs) : null;
+  if (main && !broken.has(main)) {
     try {
-      return await ttsWith(line, v.elevenlabs, line.key);
+      return await ttsWith(line, main, line.key);
     } catch (e) {
       if (!e.voiceProblem || !v.ersatz) throw e;
-      broken.add(v.elevenlabs);
+      broken.add(main);
       console.log(`::warning::Stimme ${v.elevenlabs} für "${line.who}" geht nicht (${e.message}). Nutze Ersatzstimme ${v.ersatz}.`);
     }
   }
