@@ -32,13 +32,25 @@ if (synth) {
   synth.addEventListener?.('voiceschanged', pickVoice);
 }
 
-// Beim ersten Tippen Audio "freischalten" (nötig auf iOS)
-if (typeof window !== 'undefined' && audio) {
+// Beim ersten Tippen Audio UND Gerätestimme "freischalten" (nötig auf iPhone/iPad:
+// Ohne das bleibt die Gerätestimme dort stumm, wenn sie nicht direkt nach einem Tippen startet.)
+if (typeof window !== 'undefined') {
+  let audioOk = !audio, speechOk = !synth;
   const unlock = () => {
-    if (busy) return; // läuft schon etwas, dann ist Audio bereits freigeschaltet
-    audio.src = silentWav();
-    audio.play().catch(() => {});
-    window.removeEventListener('pointerdown', unlock);
+    if (!speechOk) {
+      speechOk = true;
+      try {
+        const u = new SpeechSynthesisUtterance(' ');
+        u.volume = 0;
+        synth.speak(u);
+      } catch { /* egal */ }
+    }
+    if (!audioOk && !busy) {
+      audioOk = true;
+      audio.src = silentWav();
+      audio.play().catch(() => {});
+    }
+    if (audioOk && speechOk) window.removeEventListener('pointerdown', unlock);
   };
   window.addEventListener('pointerdown', unlock);
 }
@@ -129,13 +141,30 @@ function next(my) {
 
 function deviceSpeak(item, done) {
   if (!synth) return done();
+  // Nur einmal weitermachen, egal ob onend, onerror oder die Zeitsperre zuerst kommt
+  let finished = false;
+  let watchdog = null;
+  const finish = () => {
+    if (finished) return;
+    finished = true;
+    clearTimeout(watchdog);
+    done();
+  };
   const v = voiceOf(characters, item.who);
   const u = new SpeechSynthesisUtterance(item.text.replace(/[„“]/g, '"').replace(/…/g, '.'));
   u.lang = 'de-DE';
   if (deviceVoice) u.voice = deviceVoice;
   u.rate = v.tempo || 0.92;
   u.pitch = v.tonhoehe || 1.05;
-  u.onend = done;
-  u.onerror = done;
+  u.onend = finish;
+  u.onerror = finish;
+  if (synth.paused) synth.resume();
   synth.speak(u);
+  // Zeitsperre: Manche Geräte melden das Ende nie. Dann nicht für immer stumm bleiben,
+  // sondern mit dem nächsten Satz weitermachen.
+  watchdog = setTimeout(() => {
+    if (finished) return;
+    synth.cancel();
+    finish();
+  }, 4000 + item.text.length * 110);
 }
